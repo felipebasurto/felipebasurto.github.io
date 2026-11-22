@@ -15,7 +15,7 @@ Static site for my CV, service pages, and longer **Details** pages per role. Bui
 - `content/experience/`: employment and Encore.
 - `content/projects/`: project Details pages, `index.md`, and `catalog.json`.
 - `content/education/`: education Details pages.
-- `content/community/cursor.json`: SpaceXAI community timeline.
+- `content/community/cursor.json`: SpaceXSI Community timeline.
 - `content/music/triplecheck.md`: Triple Check.
 - `content/pages/`: general landing pages.
 - `content/blog/`: articles; `draft: true` hides an article from production.

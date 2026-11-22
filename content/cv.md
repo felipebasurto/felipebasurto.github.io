@@ -1,6 +1,6 @@
 ---
 title: "Felipe Basurto · Madrid"
-description: "AI solutions architect in Madrid. Production AI agents, retrieval, technical pre-sales, and iPhone apps."
+description: "AI Solutions Architect & FDE in Madrid. Production AI agents, retrieval, technical pre-sales, and iPhone apps."
 og_image: "/assets/og.png"
 ---
 
@@ -8,34 +8,42 @@ og_image: "/assets/og.png"
 
 ![Profile photo](./assets/profile.png)
 
-AI solutions architect in Madrid. At AILY LABS I built production LLM agents and retrieval for a Fortune 500 pharmaceutical company. At Multiverse Computing I ran technical pre-sales for an LLM compression product. I also ship my own iPhone apps and lead the SpaceXAI Ambassadors community in Europe.
+AI Solutions Architect & FDE in Madrid.
 
-```
-Open to full-time roles and project work.
-hello@felipebasurto.com
-```
+I build and ship constantly: most recently ![unslop-ui](./assets/projects/unslop-ui.svg)[unslop-ui](https://github.com/felipebasurto/unslop-ui), an agent skill that strips AI tells from UI copy; ![Viajante](./assets/projects/viajante.svg)[Viajante](https://viajante.felipebasurto.com/), live flight and hotel search for AI agents; and ![Encore](./assets/companies/encore.png)[Encore](./experience/encore/), an iPhone concert diary with around 7,500 users.
+
+Previously I ran technical pre-sales at ![Multiverse Computing](./assets/companies/multiverse.png)[Multiverse Computing](./experience/multiverse/) and built production LLM agents and Graph RAG systems at ![AILY LABS](./assets/companies/aily.png)[AILY LABS](./experience/aily/) for a Fortune 500 pharmaceutical company.
+
+I am part of the ![SpaceXSI Community](./assets/companies/spacexai.png)[SpaceXSI Community](./experience/cursor/), organizing hackathons, meetups, and all-day cafés in Madrid, Barcelona, Valencia, Málaga, Granada, Mallorca, and A Coruña.
+
+Open to full-time roles and project work. Write to me at [hello@felipebasurto.com](mailto:hello@felipebasurto.com), or find me on [GitHub](https://github.com/felipebasurto), [LinkedIn](https://www.linkedin.com/in/felipe-basurto-barrio/), and [X](https://x.com/fildotai).
 
 ## Experience
 
 ### Current work
 
-- ![SpaceXAI](./assets/companies/spacexai.png)**SpaceXAI Europe Regional Lead & Madrid Ambassador** at [SpaceXAI Ambassadors](https://linkedin.com/company/spacexai-community). Hackathons, meetups, and all-day cafés in Madrid, Mallorca, and A Coruña. [Details](./experience/cursor/)
-- ![Encore Concert Diary](./assets/companies/encore.png)**Founder** of [Encore: Concert Diary](https://encorearchives.com). A bootstrapped iPhone concert diary with over 2,700 accounts. [App Store](https://apps.apple.com/us/app/encore-concert-diary/id6748657647) · [Details](./experience/encore/)
+- **Building in public.** ![unslop-ui](./assets/projects/unslop-ui.svg)[unslop-ui](https://github.com/felipebasurto/unslop-ui) (700+ stars, 2k+ installs), ![Viajante](./assets/projects/viajante.svg)[Viajante](https://viajante.felipebasurto.com/) (~5k/mo), ![Toma](./assets/projects/toma.png)[Toma](./experience/toma/), ![Testectomy](./assets/projects/testectomy.png)[Testectomy](https://github.com/felipebasurto/testectomy), ![FreshCtx](./assets/projects/freshctx.jpg)[FreshCtx](./experience/freshctx/), and ![Warbands](./assets/projects/warbands.png)[Warbands](https://www.curseforge.com/minecraft/mc-mods/warbands). [All projects](./projects/)
+- ![SpaceXSI Community](./assets/companies/spacexai.png)**Part of the [SpaceXSI Community](./experience/cursor/)** (Europe & Madrid). Organizing Cursor and Grok Bot hackathons, meetups, and all-day cafés in Madrid, Barcelona, Valencia, Málaga, Granada, Mallorca, and A Coruña. [Details](./experience/cursor/)
+- ![Encore Concert Diary](./assets/companies/encore.png)**Founder** of [Encore: Concert Diary](https://encorearchives.com). A bootstrapped iPhone concert diary with around 7,500 users. [App Store](https://apps.apple.com/us/app/encore-concert-diary/id6748657647) · [Details](./experience/encore/)
 - **Independent AI projects.** Agents, retrieval, and internal tools for teams. [Details](./ai-consulting/) · [Email me](mailto:hello@felipebasurto.com)
 
 ### Previous roles
 
 #### Nov 2025 to July 2026
 
-![Multiverse Computing](./assets/companies/multiverse.png)**Solutions Architect** at [Multiverse Computing](https://multiversecomputing.com/), Madrid. Pre-sales and proofs of concept for CompactifAI, with AWS, NVIDIA, and Dell on deployment. [Details](./experience/multiverse/)
+![Multiverse Computing](./assets/companies/multiverse.png)**Solutions Architect** at [Multiverse Computing](https://multiversecomputing.com/), Madrid. [Details](./experience/multiverse/)
+
+- Technical discovery, proofs of concept, and customer-specific demos for CompactifAI, answering accuracy, latency, and deployment cost questions for engineering and executive buyers.
+- Planned cloud and on-premises deployments with AWS, NVIDIA, and Dell, including an on-premises GPU deployment for a defense-sector customer.
+- Ran technical customer sessions, webinars, and industry events, and built reusable AI workflows for sales preparation and technical proposals.
 
 #### Jul 2023 to Nov 2025
 
-![AILY LABS](./assets/companies/aily.png)**Data Scientist** at [AILY LABS](https://www.ailylabs.com/), Madrid. Production LLM agents and a Graph RAG service over factory manuals, with cited answers. [Details](./experience/aily/)
+![AILY LABS](./assets/companies/aily.png)**Data Scientist** at [AILY LABS](https://www.ailylabs.com/), Madrid. [Details](./experience/aily/)
 
-#### 2021 to 2022
-
-![Accenture](./assets/companies/accenture.png)**Salesforce developer** at [Accenture](https://www.accenture.com/es-es).
+- Built production LLM agents with retrieval, tool use, guardrails, and Langfuse observability for a Fortune 500 pharmaceutical company.
+- Shipped a Graph RAG pipeline on Neo4j that turned legacy factory equipment manuals into cited answers served through an API.
+- Owned Airflow and Docker MLOps pipelines on AWS, cutting a critical ETL process from 1.5 hours to 15 seconds.
 
 ## Projects
 
@@ -53,7 +61,7 @@ hello@felipebasurto.com
 
 ### 2017 to 2022
 
-![Universidad de Burgos](./assets/companies/ubu.png)**Computer Science Engineering** at [Universidad de Burgos](https://www.ubu.es/), with an Erasmus+ year in Wrocław. [Details](./experience/ubu/)
+![Universidad de Burgos](./assets/companies/ubu.png)**Computer Science Engineering** at [Universidad de Burgos](https://www.ubu.es/), with an Erasmus+ year at ![Wrocław University of Science and Technology](./assets/companies/pwr.jpg)Wrocław University of Science and Technology. [Details](./experience/ubu/)
 
 ## Links
 

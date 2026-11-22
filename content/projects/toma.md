@@ -45,7 +45,7 @@ About 2,500 lines of Swift in a single module, built on ScreenCaptureKit. The st
 
 The GIF encoder is custom. Each frame only stores what changed, so interface colours stay exact and gradients stay smooth. The reasoning behind each decision is written up in the repository's architecture notes.
 
-Toma targets macOS 26 or later, runs on Apple silicon and Intel, and weighs under 1 MB. It is signed and notarized, so it opens without warnings, and it has no dependencies.
+Toma targets macOS 15.3 or later, runs on Apple silicon and Intel, and weighs under 1 MB. It is signed and notarized, so it opens without warnings, and it has no dependencies.
 
 ## Links
 

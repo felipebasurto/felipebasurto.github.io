@@ -1,3 +1,4 @@
+# Security and cache headers are set in src/worker.mjs (only on 2xx responses).
 # Markdown copies are for answer engines. HTML stays the canonical page.
 /blog/*.md
   Content-Type: text/markdown; charset=utf-8

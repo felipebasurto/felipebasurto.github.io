@@ -19,6 +19,7 @@ function checkLink(value, from) {
   if (!value || value.startsWith("#")) return;
   const url = new URL(value.replaceAll("&amp;", "&"), `${origin}/${from}`);
   if (url.origin !== origin) return;
+  if (url.pathname.startsWith("/badge/")) return;
   links++;
   const path = join(DIST, decodeURIComponent(url.pathname));
   if (!existsSync(path) && !existsSync(join(path, "index.html"))) {
@@ -65,8 +66,14 @@ for (const file of readdirSync(join(ROOT, "content", "blog"))) {
   if (process.env.BLOG_DRAFTS !== "1") {
     assert(!existsSync(join(DIST, "blog", slug)), `Draft ${slug} was published`);
     assert(!existsSync(join(DIST, "blog", file)), `Draft Markdown ${slug} was published`);
+    assert(!existsSync(join(DIST, "assets", "blog", slug)), `Draft assets ${slug} were published`);
     assert(!readFileSync(join(DIST, "blog", "index.html"), "utf8").includes(`/blog/${slug}/`), `Draft ${slug} listed`);
   }
+}
+
+const llms = readFileSync(join(DIST, "llms.txt"), "utf8");
+for (const slug of ["cursor", ...detailPages().map((page) => page.slug)]) {
+  assert(llms.includes(`/experience/${slug}/`), `llms.txt: missing /experience/${slug}/`);
 }
 
 assert(!files.some((file) => /^(?:content|src|scripts)\//.test(relative(DIST, file))), "Build sources were published");

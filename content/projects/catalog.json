@@ -1,60 +1,48 @@
 {
   "groups": [
     {
-      "name": "featured",
-      "title": "Featured",
+      "name": "active",
+      "title": "Active",
       "layout": "featured",
       "items": [
         {
-          "name": "Encore",
-          "slug": "encore",
-          "kind": "app",
-          "tagline": "Concert diary for iPhone, over 2,700 accounts",
-          "status": "live",
-          "platform": "iPhone",
-          "year": "2025",
-          "href": "https://apps.apple.com/us/app/encore-concert-diary/id6748657647",
-          "icon": "assets/companies/encore.png",
+          "name": "unslop-ui",
+          "slug": "unslop-ui",
+          "icon": "assets/projects/unslop-ui.svg",
+          "kind": "tool",
+          "tagline": "Agent skill that strips AI tells from UI and chart copy (700+ stars, 2k+ installs)",
+          "featured": true,
+          "platform": "Agent skill",
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/unslop-ui",
           "stack": [
-            "iPhone",
-            "SwiftUI",
-            "Supabase",
-            "RevenueCat"
+            "Python",
+            "Agent Skills",
+            "Claude Code",
+            "Codex",
+            "MIT"
           ],
-          "summary_md": "Letterboxd for concerts. Log the artist, venue, photos, and videos on the way home, then get stats, a venue passport, and a year-end recap. Available in four languages.",
-          "proof": "Over 2,700 accounts and 15,000 concerts logged.",
-          "shots": [
+          "summary_md": "Removes AI tells from interface copy, charts, and dashboards: eyebrows, numbering, botsplaining captions, decorative badges, and status dots, with opt-in `--surface` cleanup. Subtractive by default, tested in CI, and released under MIT.",
+          "badges": [
             {
-              "src": "assets/experience/encore/encore-01.webp",
-              "alt": "Encore screenshot 1",
-              "width": 600,
-              "height": 1298
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/unslop-ui?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/unslop-ui"
             },
             {
-              "src": "assets/experience/encore/encore-02.webp",
-              "alt": "Encore screenshot 2",
-              "width": 600,
-              "height": 1298
-            },
-            {
-              "src": "assets/experience/encore/encore-03.webp",
-              "alt": "Encore screenshot 3",
-              "width": 600,
-              "height": 1298
+              "alt": "skills.sh installs",
+              "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fskills.sh%2Fapi%2Fsearch%3Fq%3Dfelipebasurto%2Funslop-ui%2Funslop-ui&query=%24.skills%5B0%5D.installs&label=skills.sh&suffix=%20installs&style=flat-square",
+              "href": "https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui"
             }
           ],
           "links": [
             {
-              "label": "App Store",
-              "href": "https://apps.apple.com/us/app/encore-concert-diary/id6748657647"
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/unslop-ui"
             },
             {
-              "label": "Site",
-              "href": "https://encorearchives.com"
-            },
-            {
-              "label": "Details",
-              "href": "experience/encore/"
+              "label": "skills.sh",
+              "href": "https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui"
             }
           ]
         },
@@ -62,9 +50,8 @@
           "name": "Viajante",
           "slug": "viajante",
           "kind": "tool",
-          "tagline": "Flight and hotel search for the terminal and AI agents",
+          "tagline": "Flight and hotel search for the terminal and AI agents (~5k downloads/mo)",
           "featured": true,
-          "status": "live",
           "platform": "CLI + MCP server",
           "year": "2026",
           "href": "https://viajante.felipebasurto.com/",
@@ -76,7 +63,7 @@
             "22 tools",
             "PyPI + npm"
           ],
-          "summary_md": "Searches Google Flights, Google Hotels, and Booking.com from your own machine, with no API keys. Beyond plain search it finds the cheapest dates, explores destinations from an origin, checks Skiplagged hidden-city fares, and compares award points across transfer partners. Install from PyPI or npm, or run it with `uvx`.",
+          "summary_md": "Searches Google Flights, Google Hotels, and Booking.com from your own machine with no API keys. Finds cheapest dates, explores destinations from an origin, checks Skiplagged fares, and compares award points.",
           "badges": [
             {
               "alt": "GitHub stars",
@@ -85,21 +72,13 @@
             },
             {
               "alt": "PyPI downloads per month",
-              "src": "https://img.shields.io/pypi/dm/viajante?style=flat-square&label=PyPI",
+              "src": "/badge/pypi/viajante?label=PyPI",
               "href": "https://pypi.org/project/viajante/"
             },
             {
               "alt": "npm downloads per month",
               "src": "https://img.shields.io/npm/dm/%40viajante%2Fmcp?style=flat-square&label=npm",
               "href": "https://www.npmjs.com/package/@viajante/mcp"
-            }
-          ],
-          "shots": [
-            {
-              "src": "assets/projects/viajante-landing.jpg",
-              "alt": "Viajante landing page",
-              "width": 1600,
-              "height": 1000
             }
           ],
           "post": "viajante",
@@ -123,12 +102,122 @@
           ]
         },
         {
+          "name": "Encore",
+          "slug": "encore",
+          "kind": "app",
+          "tagline": "Concert diary for iPhone, ~7,500 users",
+          "platform": "iPhone",
+          "year": "2025",
+          "href": "https://apps.apple.com/us/app/encore-concert-diary/id6748657647",
+          "icon": "assets/companies/encore.png",
+          "stack": [
+            "iPhone",
+            "SwiftUI",
+            "Supabase",
+            "RevenueCat"
+          ],
+          "summary_md": "Letterboxd for concerts. Log the artist, venue, photos, and videos on the way home, then get stats, a venue passport, and a year-end recap in four languages.",
+          "proof": "Around 7,500 users and over 15,000 concerts logged.",
+          "links": [
+            {
+              "label": "App Store",
+              "href": "https://apps.apple.com/us/app/encore-concert-diary/id6748657647"
+            },
+            {
+              "label": "Site",
+              "href": "https://encorearchives.com"
+            },
+            {
+              "label": "Details",
+              "href": "experience/encore/"
+            }
+          ]
+        },
+        {
+          "name": "Toma",
+          "slug": "toma",
+          "kind": "app",
+          "tagline": "⇧⌘4, but for video. Open-source Mac menu bar screen recorder",
+          "featured": true,
+          "platform": "macOS",
+          "year": "2026",
+          "href": "https://toma.felipebasurto.com/en/",
+          "icon": "assets/projects/toma.png",
+          "stack": [
+            "macOS 15.3+",
+            "Swift 6",
+            "ScreenCaptureKit",
+            "MIT"
+          ],
+          "summary_md": "Press a shortcut, drag a rectangle, and save to MP4, HEVC, or GIF with a custom delta GIF encoder. Universal binary under 1 MB, signed and notarized by Apple, with no account or analytics.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/toma?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/toma"
+            }
+          ],
+          "links": [
+            {
+              "label": "Site",
+              "href": "https://toma.felipebasurto.com/en/"
+            },
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/toma"
+            },
+            {
+              "label": "Details",
+              "href": "experience/toma/"
+            }
+          ]
+        },
+        {
+          "name": "Testectomy",
+          "slug": "testectomy",
+          "icon": "assets/projects/testectomy.png",
+          "kind": "tool",
+          "tagline": "Agent skill that prunes bloated test suites and moves intent into SPEC.md",
+          "featured": true,
+          "platform": "Agent skill",
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/testectomy",
+          "stack": [
+            "Agent Skills",
+            "Claude Code",
+            "Codex",
+            "MIT"
+          ],
+          "summary_md": "Gates low-value tests at write time, cuts an existing suite down to the tests a reader cannot replace, moves intent into `SPEC.md`, bite-checks every kept test, and reports bugs the green suite hid.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/testectomy?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/testectomy"
+            },
+            {
+              "alt": "skills.sh installs",
+              "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fskills.sh%2Fapi%2Fsearch%3Fq%3Dfelipebasurto%2Ftestectomy%2Ftestectomy&query=%24.skills%5B0%5D.installs&label=skills.sh&suffix=%20installs&style=flat-square",
+              "href": "https://www.skills.sh/felipebasurto/testectomy/testectomy"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/testectomy"
+            },
+            {
+              "label": "skills.sh",
+              "href": "https://www.skills.sh/felipebasurto/testectomy/testectomy"
+            }
+          ]
+        },
+        {
           "name": "FreshCtx",
           "slug": "freshctx",
           "kind": "tool",
           "tagline": "Keeps a coding agent's view of the code current",
           "featured": true,
-          "status": "live",
           "platform": "Node.js",
           "year": "2026",
           "href": "https://github.com/felipebasurto/freshctx",
@@ -138,8 +227,8 @@
             "coding agents",
             "6 language parsers"
           ],
-          "summary_md": "Before each model request, it swaps old file reads in the conversation for the current code, within a token budget. The saved conversation stays intact, and the measurements live in a separate research repo.",
-          "proof": "In 78% of 67,074 public agent runs, the model saw stale code. In a replay of 1,198 runs, every piece of code FreshCtx inserted matched the file byte for byte.",
+          "summary_md": "Before each model request, swaps stale file reads in the conversation for current functions within a token budget. The saved conversation stays intact for debugging and replay.",
+          "proof": "78% of 67,074 public OpenHands runs sent stale code. Every piece FreshCtx inserted across 1,198 replays matched disk byte for byte.",
           "post": "model-context-is-not-static",
           "links": [
             {
@@ -158,14 +247,6 @@
               "label": "Video",
               "href": "https://www.youtube.com/watch?v=DIVOnXUCZkg"
             }
-          ],
-          "shots": [
-            {
-              "src": "assets/projects/freshctx-request-copy.png",
-              "alt": "A request without FreshCtx carries a stale file view; with FreshCtx the old view becomes a marker and the current function is added at the end",
-              "width": 1776,
-              "height": 764
-            }
           ]
         }
       ]
@@ -181,7 +262,6 @@
           "kind": "app",
           "tagline": "Pokémon-style habit tracker for iPhone",
           "featured": true,
-          "status": "live",
           "platform": "iPhone",
           "year": "2025",
           "href": "https://apps.apple.com/us/app/habitdex/id6755887620",
@@ -209,7 +289,7 @@
           "slug": "silence-remover",
           "kind": "app",
           "tagline": "Mac app that cuts dead air from voiceovers",
-          "status": "live",
+          "featured": true,
           "platform": "macOS",
           "year": "2026",
           "href": "https://apps.apple.com/us/app/audio-silence-remover/id6763403196?mt=12",
@@ -220,7 +300,7 @@
             "SwiftUI",
             "open source"
           ],
-          "summary_md": "Set a decibel threshold and a minimum pause, and it removes or shortens every silence, then exports a new MP3. No account or analytics, and the App Store build shares one codebase with the GitHub repository.",
+          "summary_md": "Set a decibel threshold and a minimum pause to remove or shorten silences and export a clean MP3. No account or analytics.",
           "links": [
             {
               "label": "App Store",
@@ -237,35 +317,35 @@
           ]
         },
         {
-          "name": "Toma",
-          "slug": "toma",
+          "name": "Warbands",
+          "slug": "warbands",
           "kind": "app",
-          "tagline": "Mac menu bar app that records a screen region as MP4, HEVC or GIF",
+          "tagline": "Age of Empires-style Minecraft mod with towns, armies, and guarded camps",
           "featured": true,
-          "status": "live",
-          "platform": "macOS",
+          "platform": "Minecraft",
           "year": "2026",
-          "href": "https://toma.felipebasurto.com/en/",
-          "icon": "assets/projects/toma.png",
+          "href": "https://www.curseforge.com/minecraft/mc-mods/warbands",
+          "icon": "assets/projects/warbands.png",
           "stack": [
-            "macOS",
-            "Swift",
-            "ScreenCaptureKit",
-            "open source"
+            "Java",
+            "Fabric",
+            "Minecraft 26.1.2",
+            "CC0"
           ],
-          "summary_md": "Press a shortcut, drag a rectangle, and it records. It saves to MP4, HEVC or GIF, with no account, no analytics, and no editor. Free and open source under MIT.",
+          "summary_md": "Found a medieval town, advance through three ages, train six unit types, and command armies with a War Horn to conquer guarded camps and defend against raids. Published on CurseForge under CC0.",
+          "post": "you-never-really-quit-minecraft",
           "links": [
             {
-              "label": "Site",
-              "href": "https://toma.felipebasurto.com/en/"
+              "label": "CurseForge",
+              "href": "https://www.curseforge.com/minecraft/mc-mods/warbands"
             },
             {
               "label": "GitHub",
-              "href": "https://github.com/felipebasurto/toma"
+              "href": "https://github.com/felipebasurto/warbands"
             },
             {
-              "label": "Details",
-              "href": "experience/toma/"
+              "label": "Trailer",
+              "href": "https://www.youtube.com/watch?v=vpgA9Skkru4"
             }
           ]
         },
@@ -273,19 +353,19 @@
           "name": "SurvivorTiers",
           "slug": "survivortiers",
           "kind": "app",
-          "tagline": "Simulation-based tier list for the fan game PokéSurvivor",
-          "status": "live",
-          "platform": "Web",
+          "tagline": "Simulation-based tier list for PokéSurvivor (308,600 Rust-simulated games)",
+          "platform": "Web + Rust",
           "year": "2026",
           "href": "https://survivortiers.pages.dev/en/",
           "icon": "assets/projects/survivortiers.svg",
           "stack": [
+            "Rust",
             "Python",
             "static site",
             "bot simulation",
             "EN + ES"
           ],
-          "summary_md": "Ranks all 966 Pokémon in five tiers. A bot plays the game with each one, a model scores stats, moves, and types, and the whole method reruns 2,000 times under shifted assumptions to give each rank a range. Static and bilingual, with CSV and JSON data files and an `llms.txt` for AI agents.",
+          "summary_md": "Ranks all 966 Pokémon in five tiers using 308,600 games on a Rust simulator and 2,000 sensitivity reruns. Static and bilingual, with CSV, JSON, and an `llms.txt` for AI agents.",
           "links": [
             {
               "label": "Site",
@@ -310,7 +390,6 @@
           "slug": "musatro",
           "kind": "app",
           "tagline": "Browser roguelike built on the card game Mus",
-          "status": "live",
           "platform": "Browser",
           "year": "2026",
           "href": "https://musatro.felipebasurto.com/",
@@ -321,7 +400,7 @@
             "Vitest",
             "Cloudflare Pages"
           ],
-          "summary_md": "The four Mus lances with a run structure borrowed from Balatro: eight antes, 21 items, and 10 bosses. Strict TypeScript with no framework, and Vitest covers scoring and item order.",
+          "summary_md": "The four Mus lances with a run structure borrowed from Balatro: eight antes, 21 items, and 10 bosses. Strict TypeScript with no framework, tested with Vitest.",
           "links": [
             {
               "label": "Play",
@@ -342,7 +421,6 @@
           "slug": "herdr-fleet",
           "kind": "tool",
           "tagline": "Runs several coding agents in parallel",
-          "status": "live",
           "note": "contributor",
           "platform": "Agent skill",
           "year": "2026",
@@ -353,7 +431,7 @@
             "Python",
             "coding agents"
           ],
-          "summary_md": "An orchestrator for running Claude, Codex, Cursor, and other agent CLIs side by side in Herdr panes, reporting through files. Created by Dmitrii Stovpets ([GitHub](https://github.com/Dimabytes)). I contributed two merged pull requests: support for more agent kinds, model discovery from each CLI, a run index, and robustness fixes.",
+          "summary_md": "Orchestrates Claude, Codex, Cursor, and other agent CLIs side by side in Herdr panes. Created by Dmitrii Stovpets ([GitHub](https://github.com/Dimabytes)); I contributed two merged PRs for agent kinds, model discovery, and a run index.",
           "links": [
             {
               "label": "GitHub",
@@ -362,73 +440,6 @@
             {
               "label": "Pull requests",
               "href": "https://github.com/Dimabytes/herdr-fleet/pulls?q=is%3Apr+author%3Afelipebasurto"
-            }
-          ]
-        },
-        {
-          "name": "unslop-ui",
-          "slug": "unslop-ui",
-          "icon": "assets/projects/unslop-ui.svg",
-          "kind": "tool",
-          "tagline": "Agent skill that strips AI tells from interface and chart copy",
-          "status": "live",
-          "platform": "Agent skill",
-          "year": "2026",
-          "href": "https://github.com/felipebasurto/unslop-ui",
-          "stack": [
-            "Python",
-            "Agent Skills",
-            "MIT"
-          ],
-          "summary_md": "Removes the usual AI tells from interface and chart copy: eyebrow labels, 01/02/03 numbering, botsplaining captions, decorative badges, and status dots. It can also clean up the visual surface. Tested in CI and released under MIT.",
-          "links": [
-            {
-              "label": "GitHub",
-              "href": "https://github.com/felipebasurto/unslop-ui"
-            }
-          ]
-        },
-        {
-          "name": "Plugin Factory",
-          "slug": "plugin-factory",
-          "kind": "tool",
-          "tagline": "Turns client information into a Claude plugin",
-          "minor": true,
-          "status": "live",
-          "platform": "Claude Code",
-          "year": "2026",
-          "href": "https://github.com/felipebasurto/plugin-factory",
-          "icon": "assets/projects/mono/plugin-factory.svg",
-          "stack": [
-            "Claude Code",
-            "Cursor",
-            "agent skills"
-          ],
-          "summary_md": "Drop in any client information and get a ready-to-install Claude plugin in your workspace. It installs from its own marketplace in Claude Code and also loads in Cursor.",
-          "links": [
-            {
-              "label": "GitHub",
-              "href": "https://github.com/felipebasurto/plugin-factory"
-            }
-          ]
-        },
-        {
-          "name": "Watches",
-          "slug": "watches",
-          "kind": "tool",
-          "tagline": "Curated list of new watches under €700, with prices and where to buy",
-          "minor": true,
-          "status": "live",
-          "platform": "Web",
-          "href": "https://watches.felipebasurto.com/",
-          "stack": [
-            "Web"
-          ],
-          "summary_md": "A personal list of new watches at €700 or less, each with its price and a link to buy it.",
-          "links": [
-            {
-              "label": "Site",
-              "href": "https://watches.felipebasurto.com/"
             }
           ]
         }
@@ -445,7 +456,6 @@
           "kind": "music",
           "tagline": "Spanish pop-rock band, 1.7M Spotify streams",
           "featured": true,
-          "status": "live",
           "platform": "Spotify",
           "year": "2020",
           "href": "https://open.spotify.com/artist/2uGutUfLOfafsa8NLUjdzR",
@@ -467,326 +477,6 @@
               "href": "triplecheck/"
             }
           ]
-        }
-      ]
-    },
-    {
-      "name": "experiments",
-      "title": "Experiments and demos",
-      "layout": "tree",
-      "collapsed": true,
-      "items": [
-        {
-          "name": "Iron Bloom",
-          "slug": "iron-bloom",
-          "kind": "app",
-          "tagline": "Browser factory defense against an insect swarm",
-          "status": "in development",
-          "platform": "Browser",
-          "year": "2026",
-          "stack": [
-            "TypeScript",
-            "Browser"
-          ],
-          "summary_md": "You are an exosuit engineer in one arena. Place a factory while an insectoid swarm closes in, mine ore and crystal, smelt, and feed turrets over ten waves. Haulers carry cubes to the Hub, and every extra factory raises the threat level, so expanding always has a cost."
-        },
-        {
-          "name": "Cue",
-          "slug": "cue",
-          "kind": "tool",
-          "tagline": "On-device meeting recorder for the Mac",
-          "status": "in development",
-          "platform": "macOS",
-          "year": "2026",
-          "icon": "assets/projects/mono/cue.svg",
-          "stack": [
-            "macOS",
-            "Electron",
-            "React",
-            "Swift",
-            "on-device transcription"
-          ],
-          "summary_md": "Records the microphone and system audio together and transcribes on the device through a native Swift helper built on transcribe.cpp."
-        },
-        {
-          "name": "Warbands",
-          "slug": "warbands",
-          "kind": "tool",
-          "tagline": "Minecraft mod with towns, armies, and guarded camps",
-          "status": "in development",
-          "platform": "Minecraft",
-          "year": "2026",
-          "href": "https://github.com/felipebasurto/warbands",
-          "icon": "assets/projects/warbands.png",
-          "stack": [
-            "Java",
-            "Fabric",
-            "Minecraft Java 26.1.2"
-          ],
-          "summary_md": "Found a town, advance through three ages, train six unit types, and command them with a War Horn to take guarded camps and defend against raids. Built with Claude Code, released under CC0. Beta in preparation.",
-          "links": [
-            {
-              "label": "GitHub",
-              "href": "https://github.com/felipebasurto/warbands"
-            },
-            {
-              "label": "Trailer",
-              "href": "https://www.youtube.com/watch?v=vpgA9Skkru4"
-            }
-          ]
-        },
-        {
-          "name": "Underscore",
-          "slug": "underscore",
-          "kind": "app",
-          "tagline": "Original music scored to your video edit",
-          "status": "demo",
-          "year": "2026",
-          "icon": "assets/projects/mono/underscore.svg",
-          "stack": [
-            "Next.js",
-            "Gemini",
-            "ElevenLabs",
-            "ffmpeg"
-          ],
-          "summary_md": "Mark in and out inside the video editor, press generate, and get an original track that lasts exactly that long and changes where the video changes."
-        },
-        {
-          "name": "Roamly",
-          "slug": "roamly",
-          "kind": "app",
-          "tagline": "Voice travel buddy for iPhone",
-          "status": "demo",
-          "note": "2nd place",
-          "year": "2026",
-          "icon": "assets/projects/mono/roamly.svg",
-          "stack": [
-            "iPhone",
-            "SwiftUI",
-            "ElevenLabs Agents"
-          ],
-          "summary_md": "Talk to a travel buddy by voice, built on ElevenLabs Agents. Built in 2.5 hours at the ElevenLabs x Enzo Ventures Build Night in Madrid, in a team of three formed on the night, and placed second.",
-          "links": [
-            {
-              "label": "Event",
-              "href": "https://luma.com/6mabnyq2"
-            }
-          ]
-        },
-        {
-          "name": "Automatic Farms",
-          "slug": "automatic-farms",
-          "kind": "tool",
-          "tagline": "Minecraft mod that builds survival farms",
-          "status": "demo",
-          "year": "2026",
-          "icon": "assets/projects/mono/automatic-farms.svg",
-          "stack": [
-            "Java",
-            "Fabric",
-            "Minecraft 1.21.1",
-            "10 blueprints"
-          ],
-          "summary_md": "Place a controller, pick a blueprint, load the materials, and it builds the farm block by block. Blueprints include a mob drop tower, an iron golem farm, a creeper gunpowder chamber, and a Nether gold farm."
-        }
-      ]
-    },
-    {
-      "name": "archive",
-      "title": "Earlier prototypes",
-      "layout": "tree",
-      "collapsed": true,
-      "items": [
-        {
-          "name": "Ultramar AI",
-          "slug": "ultramar",
-          "kind": "app",
-          "tagline": "Offline travel assistant on local models",
-          "status": "archived",
-          "year": "2026",
-          "href": "https://github.com/felipebasurto/ultramar",
-          "icon": "assets/projects/mono/ultramar.svg",
-          "stack": [
-            "SwiftUI",
-            "Qwen",
-            "Gemma",
-            "Apple Intelligence"
-          ],
-          "summary_md": "Chat, translation, and photo questions run on local Qwen and Gemma models, with Apple Intelligence as a fallback, so it works on a plane or while roaming."
-        },
-        {
-          "name": "SimpleIndieBudget",
-          "slug": "simpleindiebudget",
-          "kind": "app",
-          "tagline": "Budget tracker for indie app makers",
-          "status": "archived",
-          "year": "2025",
-          "icon": "assets/projects/mono/simpleindiebudget.svg",
-          "stack": [
-            "React",
-            "TypeScript"
-          ],
-          "summary_md": "Tracks subscriptions, recurring costs, and revenue estimates for indie app makers, with CSV import."
-        },
-        {
-          "name": "ViralSlide",
-          "slug": "viralslide",
-          "kind": "app",
-          "tagline": "TikTok slideshow generator with AI hooks",
-          "status": "archived",
-          "year": "2025",
-          "href": "https://viralslide.lovable.app/",
-          "icon": "assets/projects/mono/viralslide.svg",
-          "stack": [
-            "React",
-            "DeepSeek"
-          ],
-          "summary_md": "AI-written hooks and reusable slideshow formats, in English and Spanish. Built in two afternoons."
-        },
-        {
-          "name": "FancyDocuments",
-          "slug": "fancydocuments",
-          "kind": "app",
-          "tagline": "Turns plain text into designed documents",
-          "status": "archived",
-          "year": "2025",
-          "icon": "assets/projects/mono/fancydocuments.svg",
-          "stack": [
-            "React",
-            "Supabase",
-            "Stripe"
-          ],
-          "summary_md": "Upload plain text, Word, or Markdown and get a designed document, with a live preview and credit-based pricing."
-        },
-        {
-          "name": "Katarite",
-          "slug": "katarite",
-          "kind": "app",
-          "tagline": "Illustrated AI bedtime stories for children",
-          "status": "archived",
-          "year": "2025",
-          "icon": "assets/projects/mono/katarite.svg",
-          "stack": [
-            "React",
-            "Supabase",
-            "Gemini",
-            "Stripe"
-          ],
-          "summary_md": "Personalized stories with generated images, accounts, and a subscription."
-        },
-        {
-          "name": "IdeasHub",
-          "slug": "ideashub",
-          "kind": "app",
-          "tagline": "Project docs workspace with AI drafting",
-          "status": "archived",
-          "year": "2025",
-          "icon": "assets/projects/mono/ideashub.svg",
-          "stack": [
-            "React",
-            "TipTap",
-            "Supabase",
-            "DeepSeek"
-          ],
-          "summary_md": "Structured docs for software, hardware, and service projects, with a Markdown editor and AI-drafted sections."
-        },
-        {
-          "name": "Kalki",
-          "slug": "kalki",
-          "kind": "app",
-          "tagline": "Calorie and weight tracker for iPhone",
-          "status": "archived",
-          "year": "2025",
-          "icon": "assets/projects/mono/kalki.svg",
-          "stack": [
-            "SwiftUI",
-            "Core Data"
-          ],
-          "summary_md": "Food logging, weight charts, BMR and TDEE goals, and achievements."
-        },
-        {
-          "name": "ChatHerencias",
-          "slug": "chatherencias",
-          "kind": "app",
-          "tagline": "AI assistant for Spanish inheritance law",
-          "status": "archived",
-          "year": "2025",
-          "icon": "assets/projects/mono/chatherencias.svg",
-          "stack": [
-            "Next.js",
-            "Prisma",
-            "PostgreSQL",
-            "Stripe"
-          ],
-          "summary_md": "One free consultation, then paid credits through Stripe."
-        }
-      ]
-    },
-    {
-      "name": "university",
-      "title": "University work",
-      "layout": "plain",
-      "collapsed": true,
-      "items": [
-        {
-          "name": "tfl-data-pipeline",
-          "slug": "tfl-data-pipeline",
-          "kind": "coursework",
-          "tagline": "Data pipeline on TfL data with NiFi, Hadoop, and Spark"
-        },
-        {
-          "name": "titanic-analysis",
-          "slug": "titanic-analysis",
-          "kind": "coursework",
-          "tagline": "Titanic data analysis and missing-value imputation"
-        },
-        {
-          "name": "perceptron-with-svms",
-          "slug": "perceptron-with-svms",
-          "kind": "coursework",
-          "tagline": "Perceptron and SVM classifiers, in Spanish"
-        },
-        {
-          "name": "employee-attrition",
-          "slug": "employee-attrition",
-          "kind": "coursework",
-          "tagline": "Employee attrition prediction with iterative sampling"
-        },
-        {
-          "name": "fifa-22-ml",
-          "slug": "fifa-22-ml",
-          "kind": "coursework",
-          "tagline": "Predicting FIFA Ultimate Team 22 ratings from stats"
-        },
-        {
-          "name": "rental-bikes-dashboard",
-          "slug": "rental-bikes-dashboard",
-          "kind": "coursework",
-          "tagline": "Bike rental ML dashboard with PyCaret and Streamlit"
-        },
-        {
-          "name": "tokyo-2021-eda",
-          "slug": "tokyo-2021-eda",
-          "kind": "coursework",
-          "tagline": "Tokyo 2020 Olympics EDA and Looker Studio dashboard"
-        },
-        {
-          "name": "uber-madrid-dashboard",
-          "slug": "uber-madrid-dashboard",
-          "kind": "coursework",
-          "tagline": "Streamlit dashboard of Uber trips in Madrid"
-        },
-        {
-          "name": "matlab-video-processing",
-          "slug": "matlab-video-processing",
-          "kind": "coursework",
-          "tagline": "Video and image processing in MATLAB with CUDA"
-        },
-        {
-          "name": "scikit-image-processing",
-          "slug": "scikit-image-processing",
-          "kind": "coursework",
-          "tagline": "Image editing with scikit-image"
         }
       ]
     }

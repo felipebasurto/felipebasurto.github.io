@@ -20,7 +20,7 @@ The useful moment is the ride home after a show. You log the artist, venue, date
 
 ## In numbers
 
-- Over 2,700 accounts and over 15,000 concerts logged.
+- Around 7,500 users and over 15,000 concerts logged.
 - About 590 people open the app in a typical month, and they log around 1,100 concerts.
 - Available in English, Spanish, German, and French.
 - About 420 marketing videos published, with close to 200,000 views.

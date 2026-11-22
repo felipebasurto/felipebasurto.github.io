@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -163,20 +162,8 @@ marked.use({
       const lang = infostring ? escapeAttr(infostring) : "";
       const fence = "```";
       const label = lang ? `${fence}${lang}` : fence;
-      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      const lines = String(code ?? "").split("\n");
-      const hasEmail = lines.some((line) => emailRe.test(line));
-      const contactClass = !infostring && hasEmail ? " md-codeblock--contact" : "";
-      const inner = contactClass
-        ? lines
-            .map((line) =>
-              emailRe.test(line)
-                ? `<a class="md-link" href="mailto:${escapeAttr(line)}" title="mailto:${escapeAttr(line)}">${escapeHtml(line)}</a>`
-                : escapeHtml(line),
-            )
-            .join("\n")
-        : highlightCode(String(code ?? ""), infostring);
-      return `<div class="md-codeblock${contactClass}"><div class="md-codeblock-gutter" aria-hidden="true">${escapeHtml(label)}</div><pre class="md-pre"><code class="md-code${lang ? ` language-${lang}` : ""}">${inner}</code></pre></div>\n`;
+      const inner = highlightCode(String(code ?? ""), infostring);
+      return `<div class="md-codeblock"><div class="md-codeblock-gutter" aria-hidden="true">${escapeHtml(label)}</div><pre class="md-pre"><code class="md-code${lang ? ` language-${lang}` : ""}">${inner}</code></pre></div>\n`;
     },
     codespan(code) {
       // A bracketed hex ID such as `[a1237d48]` is a FreshCtx marker; the blog colors those.
@@ -202,9 +189,11 @@ marked.use({
       const safe = escapeAttr(href);
       const alt = escapeAttr(text);
       const t = title ? ` title="${escapeAttr(title)}"` : "";
-      const isLogo = /\/assets\/companies\//.test(href);
+      const isLogo =
+        /\/assets\/companies\//.test(href) ||
+        (/\/assets\/projects\/(?!.*-(?:landing|request-copy)\.)/.test(href) && !/ icon$/i.test(text));
       if (isLogo) {
-        return `<img class="md-logo" src="${safe}" alt="${alt}"${t} loading="lazy" width="20" height="20" />`;
+        return `<img class="md-logo" src="${safe}" alt="${alt}"${t} loading="lazy" decoding="async" width="20" height="20" />`;
       }
       if (/\/assets\/experience\/(habitdex\/habitdex-icon|audio-silence-remover\/icon|musatro\/icon|toma\/icon|survivortiers\/icon)\./i.test(href)) {
         const caption = `![${text}](${href})`;
@@ -224,8 +213,9 @@ marked.use({
         return `<figure class="md-figure md-figure--appshot"><img class="md-img md-img--appshot" src="${safe}" alt="${alt}"${t} loading="lazy" decoding="async" width="300" height="650" /><figcaption class="md-figcap" aria-hidden="true">${escapeHtml(caption)}</figcaption></figure>\n`;
       }
       if (/\/assets\/blog\//.test(href)) {
-        const caption = `![${text}](${href})`;
-        return `<figure class="md-figure md-figure--post"><img class="md-img md-img--post" src="${safe}" alt="${alt}"${t} loading="lazy" decoding="async" width="1600" height="900" /><figcaption class="md-figcap" aria-hidden="true">${escapeHtml(caption)}</figcaption></figure>\n`;
+        const captionHtml = title ? title : escapeHtml(`![${text}](${href})`);
+        const hidden = title ? "" : ` aria-hidden="true"`;
+        return `<figure class="md-figure md-figure--post"><img class="md-img md-img--post" src="${safe}" alt="${alt}" loading="lazy" decoding="async" width="1600" height="900" /><figcaption class="md-figcap"${hidden}>${captionHtml}</figcaption></figure>\n`;
       }
       if (/\/assets\/triplecheck\//.test(href)) {
         const caption = `![${text}](${href})`;
@@ -245,11 +235,8 @@ function loadTemplate() {
   return readFileSync(join(SRC, "template.html"), "utf8");
 }
 
-/** Content hash appended to the stylesheet URL so browsers refetch it after a change. */
-const CSS_VERSION = createHash("sha256")
-  .update(readFileSync(join(SRC, "styles.css")))
-  .digest("hex")
-  .slice(0, 10);
+/** Per-stylesheet content hashes populated by prepareDist() so browsers refetch after changes. */
+let cssHashes = {};
 
 function unwrapFigures(html) {
   let out = html;
@@ -290,14 +277,17 @@ function wrapGameShotGrids(html) {
   return wrapFigureRun(html, "md-figure--gameshot", "md-gameshot-grid");
 }
 
-const GENERIC_LINK_TEXTS = new Set(["Details", "App Store", "GitHub", "Play", "Spotify", "PyPI", "Site", "Research notes", "Research", "Write-up", "Method", "Pull requests", "Trailer", "Walkthrough", "Video", "Event", "Email me"]);
+const GENERIC_LINK_TEXTS = new Set(["Details", "App Store", "GitHub", "CurseForge", "skills.sh", "Play", "Spotify", "PyPI", "Site", "Research notes", "Research", "Write-up", "Method", "Pull requests", "Trailer", "Walkthrough", "Video", "Event", "Email me"]);
 
 /** Give repeated link labels ("Details", "App Store", ...) an aria-label naming the row's subject. */
 function labelGenericLinks(html) {
   return html.replace(/<(li|p) class="md-(?:li|p)">[\s\S]*?<\/\1>/g, (block) => {
     const links = [...block.matchAll(/<a class="md-link"[^>]*>([\s\S]*?)<\/a>/g)];
     if (!links.some((m) => GENERIC_LINK_TEXTS.has(stripTags(m[1])))) return block;
-    const subjectLink = links.find((m) => !GENERIC_LINK_TEXTS.has(stripTags(m[1])));
+    const subjectLink = links.find((m) => {
+      const label = stripTags(m[1]);
+      return !GENERIC_LINK_TEXTS.has(label) && !/^(?:LinkedIn|X|YouTube)$/i.test(label) && !/href="mailto:/i.test(m[0]);
+    });
     const strong = block.match(/<strong class="md-strong">([\s\S]*?)<\/strong>/);
     const subject = stripTags(subjectLink?.[1] ?? strong?.[1] ?? "").replace(/[.:]+$/, "");
     if (!subject) return block;
@@ -309,8 +299,19 @@ function labelGenericLinks(html) {
   });
 }
 
+/** Keep an inline logo glued to its adjacent link and avoid duplicate alt announcement. */
+function wrapInlineBrands(html) {
+  return html.replace(
+    /<img class="md-logo"([^>]*)>(<a class="md-link"[^>]*>[\s\S]*?<\/a>)/g,
+    (_, imgAttrs, link) => {
+      const cleanAttrs = imgAttrs.replace(/\salt="[^"]*"/, ' alt=""');
+      return `<span class="md-brand"><img class="md-logo"${cleanAttrs}>${link}</span>`;
+    },
+  );
+}
+
 export function renderMarkdownBody(body) {
-  return labelGenericLinks(wrapGameShotGrids(wrapAppShotGrids(unwrapFigures(marked.parse(body)))));
+  return wrapInlineBrands(labelGenericLinks(wrapGameShotGrids(wrapAppShotGrids(unwrapFigures(marked.parse(body))))));
 }
 
 function loadProjects() {
@@ -343,7 +344,7 @@ function renderFeaturedProjects(relPrefix) {
       return `<li class="md-li">${icon}${name}. ${escapeHtml(item.tagline)}. ${renderProjectLinks(item, relPrefix)}</li>`;
     })
     .join("\n");
-  const all = renderProjectLink({ label: "All projects, experiments, and university work", href: "projects/" }, "", relPrefix);
+  const all = renderProjectLink({ label: "All projects", href: "projects/" }, "", relPrefix);
   return `<ul class="md-list md-list--unordered">\n${items}\n</ul>\n<p class="md-p">${all}</p>\n`;
 }
 
@@ -361,15 +362,6 @@ function renderProjectLinks(item, relPrefix) {
   return links.map((l) => renderProjectLink(l, item.name, relPrefix)).join(LINK_SEP);
 }
 
-const STATUS_MARKS = { live: "●", "in development": "◐", demo: "◐", archived: "○" };
-
-function renderStatusMark(item) {
-  const status = item.minor ? "minor" : item.status ?? "live";
-  const mark = item.minor ? "○" : STATUS_MARKS[status] ?? "●";
-  const tone = status === "live" ? "live" : status === "minor" || status === "archived" ? "off" : "wip";
-  return `<span class="proj-mark proj-mark--${tone}" title="${escapeAttr(status)}" aria-label="${escapeAttr(status)}">${mark}</span>`;
-}
-
 function renderSectionHeading(title) {
   return `<h2 class="md-heading" id="${escapeAttr(slugify(title))}"><span class="md-hashes" aria-hidden="true">##</span> ${escapeHtml(title)}</h2>`;
 }
@@ -381,135 +373,79 @@ function renderBadge({ alt, src, href }) {
   return `<a href="${escapeAttr(href)}" rel="noopener noreferrer" target="_blank">${img}</a>`;
 }
 
-function renderShots(item, relPrefix) {
-  const imgs = (item.shots ?? []).map(
-    (s) =>
-      `<img class="proj-shot${s.height > s.width ? " proj-shot--tall" : ""}" src="${escapeAttr(relPrefix + s.src)}" alt="${escapeAttr(s.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async" />`
-  );
-  return imgs.length ? `<div class="proj-shots">${imgs.join("")}</div>\n` : "";
-}
-
 function renderMeta(item) {
   return [item.platform, item.year, item.note].filter(Boolean).map((s) => escapeHtml(s)).join(LINK_SEP);
 }
 
-/** Featured: a `###` block with the proof, badges, and screenshots in view. */
+/** Active: 4 fixed subgrid slots (head, summary, signal, links) for a 2-column editorial grid. */
 function renderFeaturedBlock(item, relPrefix) {
   const icon = item.icon
-    ? `<img class="md-logo proj-feature__icon" src="${escapeAttr(relPrefix + item.icon)}" alt="" loading="lazy" width="32" height="32" />`
+    ? `<img class="md-logo proj-feature__icon" src="${escapeAttr(relPrefix + item.icon)}" alt="" loading="lazy" decoding="async" width="28" height="28" />`
     : "";
   const name = item.href ? renderProjectLink({ label: item.name, href: item.href }, item.name, relPrefix) : escapeHtml(item.name);
-  const badges = item.badges?.length ? `<p class="proj-badges">${item.badges.map(renderBadge).join("")}</p>\n` : "";
+  const signal = item.badges?.length
+    ? `<div class="proj-badges">${item.badges.map(renderBadge).join("")}</div>`
+    : item.proof
+      ? `<p class="proj-feature__proof">${escapeHtml(item.proof)}</p>`
+      : `<div class="proj-feature__signal-empty" aria-hidden="true"></div>`;
   return `<section class="proj-feature">
+<div class="proj-feature__head">
 <h3 class="md-heading proj-feature__title" id="${escapeAttr(item.slug)}"><span class="md-hashes" aria-hidden="true">###</span> ${icon}${name}</h3>
-<p class="proj-meta">${renderStatusMark(item)} ${escapeHtml(item.status ?? "live")}${LINK_SEP}${renderMeta(item)}</p>
-<p class="md-p">${marked.parseInline(item.summary_md)}</p>
-${item.proof ? `<p class="md-p"><strong class="md-strong">${escapeHtml(item.proof)}</strong></p>\n` : ""}${badges}${renderShots(item, relPrefix)}<p class="proj-links">${renderProjectLinks(item, relPrefix)}</p>
+<p class="proj-meta">${renderMeta(item)}</p>
+</div>
+<p class="md-p proj-feature__summary">${marked.parseInline(item.summary_md)}</p>
+${signal}
+<p class="proj-links">${renderProjectLinks(item, relPrefix)}</p>
 </section>`;
 }
 
-/** Also shipped / Music: one aligned row per project, links visible. */
+/** Also shipped / Music: one aligned row per project, no status dots. */
 function renderProjectRow(item, relPrefix) {
   const icon = item.icon
-    ? `<img class="md-logo" src="${escapeAttr(relPrefix + item.icon)}" alt="" loading="lazy" width="20" height="20" />`
+    ? `<img class="md-logo" src="${escapeAttr(relPrefix + item.icon)}" alt="" loading="lazy" decoding="async" width="20" height="20" />`
     : "";
   const name = item.href ? renderProjectLink({ label: item.name, href: item.href }, item.name, relPrefix) : escapeHtml(item.name);
-  return `<li class="proj-row${item.minor ? " is-minor" : ""}">${renderStatusMark(item)}<span class="proj-row__name">${icon}${name}</span><span class="proj-row__tagline">${escapeHtml(item.tagline)}</span><span class="proj-row__meta">${renderMeta(item)}</span><span class="proj-row__links">${renderProjectLinks(item, relPrefix)}</span></li>`;
+  return `<li class="proj-row"><span class="proj-row__name">${icon}${name}</span><span class="proj-row__tagline">${escapeHtml(item.tagline)}</span><span class="proj-row__meta">${renderMeta(item)}</span><span class="proj-row__links">${renderProjectLinks(item, relPrefix)}</span></li>`;
 }
 
-function renderTreeLabel(item) {
-  return `<span class="tree__name">${escapeHtml(item.slug)}</span><span class="tree__tagline">${escapeHtml(item.tagline)}</span>`;
-}
-
-function renderTreeItem(item, relPrefix) {
-  const meta = [item.status && `[${item.status}]`, item.note, item.year, ...(item.stack ?? [])]
-    .filter(Boolean)
-    .map((s) => escapeHtml(s))
-    .join(LINK_SEP);
-  const links = renderProjectLinks(item, relPrefix);
-  const icon = item.icon
-    ? `<img class="md-logo" src="${escapeAttr(relPrefix + item.icon)}" alt="" loading="lazy" width="20" height="20" />`
-    : "";
-  return `<li class="tree__node"><details class="tree__item">
-<summary class="tree__summary">${renderTreeLabel(item)}</summary>
-<div class="tree__panel">
-<p class="tree__meta">${icon}<strong class="md-strong">${escapeHtml(item.name)}</strong>${meta ? `${LINK_SEP}${meta}` : ""}</p>
-<p class="tree__text">${marked.parseInline(item.summary_md)}</p>
-${links ? `<p class="tree__links">${links}</p>\n` : ""}</div>
-</details></li>`;
-}
-
-function renderTreeLink(item, relPrefix) {
-  const url = projectHref(item.href, relPrefix);
-  return `<li class="tree__node"><a class="tree__link" href="${escapeAttr(url)}" title="${escapeAttr(url)}" rel="noopener noreferrer" target="_blank">${renderTreeLabel(item)}</a></li>`;
-}
-
-/** Videos: one row per video, in the same grid as the project rows. */
+/** Videos: one aligned row per video. */
 function renderVideos(videos) {
   if (!videos.length) return "";
   const rows = videos.map((v) => {
     const link = renderProjectLink({ label: v.title, href: v.href }, "", "");
-    return `<li class="proj-row"><span class="proj-mark proj-mark--wip" aria-hidden="true">▶</span><span class="proj-row__name proj-row__name--wide">${link}</span><span class="proj-row__meta">${escapeHtml(v.project)}${LINK_SEP}${escapeHtml(v.duration)}</span></li>`;
+    return `<li class="proj-row proj-row--video"><span class="proj-row__name proj-row__name--wide">${link}</span><span class="proj-row__meta">${escapeHtml(v.project)}${LINK_SEP}${escapeHtml(v.duration)}</span></li>`;
   });
   const channel = renderProjectLink({ label: "YouTube @fildotai", href: "https://www.youtube.com/@fildotai" }, "", "");
   return `${renderSectionHeading("Videos")}\n<ul class="proj-rows">\n${rows.join("\n")}\n</ul>\n<p class="proj-links">${channel}</p>\n`;
 }
 
-/** A tree line with no link, for work whose repository is private. */
-function renderTreePlain(item) {
-  return `<li class="tree__node"><span class="tree__link tree__link--plain">${renderTreeLabel(item)}</span></li>`;
-}
-
-/**
- * /projects/: ordered by evidence. Featured blocks, then aligned rows, then the
- * smaller work as a collapsed `tree` (folders and projects are <details>).
- */
+/** /projects/: active work first, then shipped projects, music, and videos. */
 function renderProjectsPage(relPrefix) {
   const groups = loadProjects().groups;
-  const sections = groups
-    .filter((group) => group.layout === "featured" || group.layout === "rows")
-    .map((group) => {
-      const body =
-        group.layout === "featured"
-          ? group.items.map((item) => renderFeaturedBlock(item, relPrefix)).join("\n")
-          : `<ul class="proj-rows">\n${group.items.map((item) => renderProjectRow(item, relPrefix)).join("\n")}\n</ul>`;
-      return `${renderSectionHeading(group.title)}\n${body}`;
-    });
-  const tree = renderProjectTree(groups.filter((group) => group.layout === "tree" || group.layout === "links" || group.layout === "plain"), relPrefix);
-  const legend = `<p class="proj-legend" aria-hidden="true"><span class="proj-mark proj-mark--live">●</span> live <span class="proj-mark proj-mark--wip">◐</span> in development or demo <span class="proj-mark proj-mark--off">○</span> minor or archived</p>`;
+  const sections = groups.map((group) => {
+    const body =
+      group.layout === "featured"
+        ? `<div class="proj-features">\n${group.items.map((item) => renderFeaturedBlock(item, relPrefix)).join("\n")}\n</div>`
+        : `<ul class="proj-rows">\n${group.items.map((item) => renderProjectRow(item, relPrefix)).join("\n")}\n</ul>`;
+    return `${renderSectionHeading(group.title)}\n${body}`;
+  });
   const videos = renderVideos(loadProjects().videos ?? []);
-  return `${sections.join("\n")}\n${videos}${renderSectionHeading("More")}\n${tree}${legend}\n`;
+  return `${sections.join("\n")}\n${videos}`;
 }
 
-function renderProjectTree(groups, relPrefix) {
-  const folders = groups
-    .map((group) => {
-      const render = { links: renderTreeLink, plain: renderTreePlain }[group.layout] ?? renderTreeItem;
-      const items = group.items.map((item) => render(item, relPrefix)).join("\n");
-      return `<li class="tree__node"><details class="tree__folder"${group.collapsed ? "" : " open"}>
-<summary class="tree__summary"><span class="tree__name tree__name--folder">${escapeHtml(group.name)}/</span><span class="tree__count">${group.items.length}</span></summary>
-<ul class="tree__list">
-${items}
-</ul>
-</details></li>`;
+/** Home page: recent published posts under ## Blog, plus the index. */
+function renderBlogLink(relPrefix) {
+  const posts = loadBlogPosts().slice(0, 5);
+  if (!posts.length) return "";
+  const items = posts
+    .map((post) => {
+      const link = renderProjectLink({ label: post.title, href: `blog/${post.slug}/` }, "", relPrefix);
+      const lead = post.summary || post.description.split(/(?<=\.)\s/)[0];
+      return `<li class="md-li">${link}. ${escapeHtml(lead)}</li>`;
     })
     .join("\n");
-  return `<div class="tree">
-<p class="tree__root" aria-hidden="true">~/projects</p>
-<ul class="tree__list">
-${folders}
-</ul>
-</div>\n`;
-}
-
-/** Home page: latest post under ## Blog, plus the index. Renders nothing until a post exists. */
-function renderBlogLink(relPrefix) {
-  const [latest] = loadBlogPosts();
-  if (!latest) return "";
-  const post = renderProjectLink({ label: latest.title, href: `blog/${latest.slug}/` }, "", relPrefix);
   const all = renderProjectLink({ label: "All posts", href: "blog/" }, "", relPrefix);
-  const lead = latest.summary || latest.description.split(/(?<=\.)\s/)[0];
-  return `<ul class="md-list md-list--unordered">\n<li class="md-li">${post}. ${escapeHtml(lead)}</li>\n</ul>\n<p class="md-p">${all}</p>\n`;
+  return `<ul class="md-list md-list--unordered">\n${items}\n</ul>\n<p class="md-p">${all}</p>\n`;
 }
 
 const PROJECT_TOKENS = {
@@ -539,7 +475,6 @@ const EXPERIENCE_DIAGRAMS = {
 /** Blog figures: static HTML in src/diagrams/blog/, placed with a token on its own line. */
 export const BLOG_FIGURES = {
   "{{FIG_OPENING}}": "blog/opening.html",
-  "{{FIG_HARNESS}}": "blog/harness.html",
   "{{FIG_RESEND}}": "blog/resend.html",
   "{{FIG_CANVAS}}": "blog/canvas-case.html",
   "{{FIG_PREVALENCE}}": "blog/prevalence.html",
@@ -547,10 +482,7 @@ export const BLOG_FIGURES = {
   "{{FIG_APPROACHES}}": "blog/approaches.html",
   "{{FIG_REQUEST_COPY}}": "blog/request-copy.html",
   "{{FIG_TREE}}": "blog/tree.html",
-  "{{FIG_UNITS}}": "blog/units.html",
-  "{{FIG_TRACES}}": "blog/traces.html",
   "{{FIG_REPLAY}}": "blog/replay.html",
-  "{{FIG_BUDGET}}": "blog/budget.html",
   "{{FIG_CACHE}}": "blog/cache.html",
   "{{FIG_PILOT}}": "blog/pilot.html",
   "{{FIG_SESSION}}": "blog/session.html",
@@ -566,6 +498,16 @@ export const BLOG_FIGURES = {
   "{{FIG_WARBANDS_MODELS}}": "blog/warbands-models.html",
   "{{FIG_WARBANDS_TEST}}": "blog/warbands-test.html",
   "{{FIG_WARBANDS_TOOLS}}": "blog/warbands-tools.html",
+  "{{FIG_WARBANDS_TRAILER}}": "blog/video-warbands-trailer.html",
+  "{{FIG_WARBANDS_CAMP_TIERS}}": "blog/warbands-camp-tiers.html",
+  "{{FIG_WARBANDS_TAKEAWAYS}}": "blog/warbands-takeaways.html",
+  "{{FIG_WARBANDS_AURA}}": "blog/warbands-aura.html",
+  "{{FIG_WARBANDS_TRUTH}}": "blog/warbands-truth.html",
+  "{{FIG_WARBANDS_WOLVES}}": "blog/warbands-wolves.html",
+  "{{FIG_WARBANDS_BUGS}}": "blog/warbands-bugs.html",
+  "{{FIG_WARBANDS_FUZZ}}": "blog/warbands-fuzz.html",
+  "{{FIG_WARBANDS_HORN}}": "blog/warbands-horn.html",
+  "{{FIG_WARBANDS_TRAPS}}": "blog/warbands-traps.html",
 };
 
 export function loadDiagram(filename) {
@@ -596,7 +538,6 @@ function experienceArticleClass(slug) {
   if (slug === "encore" || slug === "habitdex" || slug === "audio-silence-remover" || slug === "musatro" || slug === "toma" || slug === "survivortiers") {
     return ` md-doc--${slug}`;
   }
-  if (slug === "aily") return " md-doc--aily";
   return "";
 }
 
@@ -649,15 +590,25 @@ function fillTemplate({
   jsonLd,
   docClass = "",
   articleClass = "",
+  extraStyles = [],
   extraScripts = "",
   extraHead = "",
   footerExtra = "",
   robots = "index, follow",
   ogType = "website",
 }) {
+  const styles = [...extraStyles];
+  if (cssHashes["figures.css"] && !styles.includes("figures.css") && /class="[^"]*\b(?:fig|gm)\b/.test(bodyHtml)) {
+    styles.push("figures.css");
+  }
+  const extraStylesHtml = styles
+    .filter((file) => cssHashes[file])
+    .map((file) => `\n  <link rel="stylesheet" href="${relPrefix}css/${file}?v=${cssHashes[file]}" />`)
+    .join("");
   let html = loadTemplate();
   html = html.replaceAll("{{OG_TYPE}}", escapeAttr(ogType));
-  html = html.replaceAll("{{CSS_VERSION}}", CSS_VERSION);
+  html = html.replaceAll("{{CSS_VERSION}}", cssHashes["styles.css"] ?? "");
+  html = html.replaceAll("{{EXTRA_STYLES}}", extraStylesHtml);
   html = html.replaceAll("{{TITLE}}", escapeHtml(title));
   html = html.replaceAll("{{DESCRIPTION}}", escapeHtml(description));
   html = html.replaceAll("{{ROBOTS}}", escapeAttr(robots));
@@ -722,7 +673,6 @@ async function hydrateCursorImages(events, assetDir) {
               : `${ev.title}, photo ${idx}`;
           ev._imageFiles.push({ fn, alt: altRaw });
         }
-        await new Promise((r) => setTimeout(r, 120));
         continue;
       }
       const baseName = String(im.name || "").trim();
@@ -730,6 +680,7 @@ async function hydrateCursorImages(events, assetDir) {
       let fn = findLocalImageByBaseName(assetDir, baseName);
       if (!fn && im.url) {
         fn = await downloadImageTo(im.url, assetDir, baseName);
+        await new Promise((r) => setTimeout(r, 120));
       }
       if (fn) {
         const idx = ev._imageFiles.length + 1;
@@ -741,7 +692,6 @@ async function hydrateCursorImages(events, assetDir) {
       } else {
         console.warn(`cursor.json: no image for "${baseName}" in event "${ev.id}"`);
       }
-      await new Promise((r) => setTimeout(r, 120));
     }
   }
 }
@@ -935,7 +885,7 @@ async function buildCursorExperiencePage(data) {
     eventCount(attended),
   );
   const bodyHtml = `${introHtml}\n${tabsHtml}`;
-  const title = data.title || "SpaceXAI Ambassadors";
+  const title = data.title || "SpaceXSI Community";
   const description = data.description || "";
   const ogImage = data.og_image || "/assets/companies/spacexai.png";
   const ogImageAbs = absOgImage(ogImage);
@@ -956,6 +906,7 @@ async function buildCursorExperiencePage(data) {
     jsonLd: buildWebPageJsonLd({ name: title, url: canonicalUrl, description }),
     docClass: " doc--wide",
     articleClass: " md-doc--cursor",
+    extraStyles: ["cursor.css"],
     extraScripts: CURSOR_TABS_SCRIPT,
   });
   writeFileSync(join(outDir, "index.html"), html, "utf8");
@@ -1268,7 +1219,7 @@ function buildIndex() {
     bodyHtml,
     jsonLd: buildJsonLd(description),
     docClass: "",
-    articleClass: "",
+    articleClass: " md-doc--home",
   });
   writeFileSync(join(DIST, "index.html"), html, "utf8");
 }
@@ -1323,6 +1274,7 @@ function buildProjectsPage() {
     jsonLd: buildProjectsJsonLd({ name: title, url: canonicalUrl, description }),
     docClass: "",
     articleClass: "",
+    extraStyles: ["projects.css"],
   });
   writeFileSync(join(outDir, "index.html"), html, "utf8");
 }
@@ -1389,7 +1341,7 @@ async function buildExperiencePages() {
       headerHint: `~/experience/${slug}.md`,
       bodyHtml,
       jsonLd: buildWebPageJsonLd({ name: title, url: canonicalUrl, description }),
-      docClass: slug === "encore" || slug === "habitdex" || slug === "aily" || slug === "audio-silence-remover" ? " doc--wide" : "",
+      docClass: slug === "encore" || slug === "habitdex" || slug === "audio-silence-remover" ? " doc--wide" : "",
       articleClass: experienceArticleClass(slug),
     });
     writeFileSync(join(outDir, "index.html"), html, "utf8");
@@ -1940,7 +1892,7 @@ function writeSitemap(posts) {
 }
 
 async function main() {
-  prepareDist();
+  ({ cssHashes } = prepareDist());
   buildIndex();
   buildProjectsPage();
   buildTriplecheckPage();

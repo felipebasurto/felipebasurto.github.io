@@ -1,22 +1,22 @@
 {
-  "title": "SpaceXAI Ambassadors | Felipe Basurto",
-  "description": "Community work from Cursor Madrid meetups to SpaceXAI Ambassadors.",
+  "title": "SpaceXSI Community | Felipe Basurto",
+  "description": "Community events organized in Madrid, Barcelona, Valencia, Málaga, Granada, Mallorca, and A Coruña as part of the SpaceXSI Community.",
   "og_image": "/assets/companies/spacexai.png",
-  "intro_md": "[← Home](../../)\n\n# SpaceXAI Ambassadors\n\n![SpaceXAI](../../assets/companies/spacexai.png)\n\nI joined Cursor's community program as Madrid Ambassador in May 2025. I later served as **Cursor Community Regional Lead for Europe**, supporting meetups, cafes, hackathons, workshops, and founder groups.\n\nAfter Cursor [joined SpaceX](https://cursor.com/blog/joining-spacex), the program became **SpaceXAI Ambassadors**. I now organize Grok Bot meetups for the next chapter. [SpaceXAI Ambassadors on LinkedIn](https://linkedin.com/company/spacexai-community).\n\nThe event log keeps the original Cursor names for meetups and hackathons that happened before the change. It separates events I **organized**, events Cursor **sponsored**, and events I **attended** as a guest.\n",
+  "intro_md": "[← Home](../../)\n\n# SpaceXSI Community\n\n![SpaceXSI Community](../../assets/companies/spacexai.png)\n\nI started organizing Cursor meetups, cafés, and hackathons in Madrid in May 2025, and later supported community organizers across Europe.\n\nToday I am **part of the SpaceXSI Community**, organizing Cursor and Grok Bot events across Spain.\n\nThe event log keeps the original names for past meetups and hackathons. It separates events I **organized**, community events that were **sponsored**, and events I **attended** as a guest.\n",
   "organized_events": [
     {
-      "id": "spacexai-rename",
+      "id": "spacexsi-community",
       "kind": "milestone",
       "date": "Sep 2026",
-      "title": "SpaceXAI Ambassadors",
-      "body_md": "After Cursor [joined SpaceX](https://cursor.com/blog/joining-spacex), the community program became **SpaceXAI Ambassadors**. Grok Bot meetups are the next format.",
+      "title": "SpaceXSI Community",
+      "body_md": "The community continues as the **SpaceXSI Community**, with Cursor and Grok Bot events.",
       "images": []
     },
     {
       "id": "cafe-coruna-2026",
       "date": "Aug 22, 2026",
       "title": "Café Cursor A Coruña",
-      "body_md": "First Cursor event in **Galicia**, all day at **La Terraza by Finisterre**. Hosted with **Jorge Teixeira** and **Juanjo do Olmo**; **David Gomes** (morning) and **Luís Tavares** (afternoon) from the SpaceXAI team flew in for Q&A on Grok Bot, Grok 4.6, and the editor roadmap. 139 confirmed, 105+ attended (about 60 to 65 in the morning session). Coffee and pastry were free; local merch covered a customs delay. People came from Madrid, Jaén, across Galicia, and a few from Belgium.",
+      "body_md": "First Cursor event in **Galicia**, all day at **La Terraza by Finisterre**. Hosted with **Jorge Teixeira** and **Juanjo do Olmo**; **David Gomes** (morning) and **Luís Tavares** (afternoon) flew in for Q&A on Grok Bot and Cursor. 139 confirmed, 105+ attended (about 60 to 65 in the morning session). Coffee and pastry were free; local merch covered a customs delay. People came from Madrid, Jaén, across Galicia, and a few from Belgium.",
       "images": [
         {
           "static": "coruna-01.jpg",
@@ -163,7 +163,7 @@
     {
       "id": "meetup-v1",
       "date": "~Jul 2025",
-      "title": "First official Cursor meetup (Madrid)",
+      "title": "First Cursor meetup (Madrid)",
       "body_md": "Hosted at **Google for Startups Madrid** with **Takos**. Community lightning talks and project demos from attendees.",
       "images": [
         {
@@ -176,8 +176,8 @@
       "id": "ambassador",
       "kind": "milestone",
       "date": "May 2025",
-      "title": "Cursor Madrid Ambassador",
-      "body_md": "Joined the community program as **Cursor Madrid Ambassador** and began organizing meetups and workshops with local coworkings and universities.",
+      "title": "Madrid community organizer",
+      "body_md": "Started organizing Cursor meetups and workshops in Madrid with local coworkings and universities.",
       "images": []
     }
   ],
