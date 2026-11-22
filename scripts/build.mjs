@@ -926,16 +926,20 @@ function buildJsonLd(description) {
     knowsAbout: [
       "enterprise AI consulting",
       "AI solutions architecture",
+      "forward deployed engineering",
       "AI agents",
+      "agent skills",
       "internal tools",
       "systems integration",
       "model deployment",
       "retrieval-augmented generation",
+      "Graph RAG",
       "LLM compression",
       "MCP servers",
       "coding agents",
       "iOS development",
       "macOS development",
+      "Rust",
       "Madrid",
       "Spain",
     ],
@@ -989,7 +993,7 @@ function personNode() {
     "@id": `${SITE}/#person`,
     name: "Felipe Basurto",
     url: SITE,
-    jobTitle: "AI solutions architect",
+    jobTitle: "AI Solutions Architect & Forward Deployed Engineer",
     email: "hello@felipebasurto.com",
     image: `${SITE}/assets/profile.png`,
     sameAs: [
@@ -1012,7 +1016,10 @@ function markdownToPlainText(md) {
 function projectSchemaNode(item, group) {
   const github = [item.href, ...(item.links ?? []).map((l) => l.href)].find((h) => /github\.com\//.test(h ?? ""));
   const publicUrl = item.href && isExternalHref(item.href) ? item.href : undefined;
-  const description = item.summary_md ? `${item.tagline}. ${markdownToPlainText(item.summary_md)}` : item.tagline;
+  const parts = [item.tagline, item.summary_md && markdownToPlainText(item.summary_md), item.proof]
+    .filter(Boolean)
+    .map((s) => (/[.!?]$/.test(s) ? s : `${s}.`));
+  const description = parts.join(" ");
   const base = {
     name: item.name,
     description,
@@ -1064,9 +1071,11 @@ function writeLlmsProjects() {
     const lines = group.items.map((item) => {
       const meta = [item.year, item.status, item.note].filter(Boolean).join(", ");
       const summary = item.summary_md ? ` ${markdownToPlainText(item.summary_md)}` : "";
-      const urls = [item.href, ...(item.links ?? []).map((l) => l.href)].filter(Boolean).map(abs);
+      const proof = item.proof ? ` ${item.proof}` : "";
+      const extraPost = item.post && isPublishedPost(item.post) ? [`blog/${item.post}/`] : [];
+      const urls = [item.href, ...(item.links ?? []).map((l) => l.href), ...extraPost].filter(Boolean).map(abs);
       const links = [...new Set(urls)].join(" ");
-      return `- ${item.name}${meta ? ` (${meta})` : ""}: ${item.tagline}.${summary}${links ? ` ${links}` : ""}`;
+      return `- ${item.name}${meta ? ` (${meta})` : ""}: ${item.tagline}.${summary}${proof}${links ? ` ${links}` : ""}`;
     });
     return `### ${group.title ?? group.name}\n\n${lines.join("\n")}`;
   });
@@ -1396,7 +1405,7 @@ function loadBlogPosts() {
     const date = isoDate(meta.date, file, "date");
     const updated = meta.updated ? isoDate(meta.updated, file, "updated") : date;
     // Collapsed <details> blocks are optional deep dives, so reading time counts the main path only.
-    const mainPath = body.replace(/<details>[\s\S]*?<\/details>/g, "");
+    const mainPath = blogProse(body.replace(/<details>[\s\S]*?<\/details>/g, ""));
     const words = markdownToPlainText(mainPath).split(" ").filter(Boolean).length;
     posts.push({
       slug,
@@ -1493,9 +1502,112 @@ function headTags(lines) {
   return `\n  ${lines.join("\n  ")}`;
 }
 
-/** Drop figure placeholders. The prose around them is the citable text. */
+function decodeHtmlEntities(s) {
+  return String(s ?? "")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
+}
+
+function inlineHtmlToMd(html) {
+  return decodeHtmlEntities(
+    String(html ?? "")
+      .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`")
+      .replace(/<[^>]+>/g, ""),
+  )
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function figureToMarkdown(filename) {
+  const html = loadDiagram(filename);
+
+  const ytButton = html.match(/data-yt="([^"]+)"[^>]*aria-label="([^"]*)"|aria-label="([^"]*)"[^>]*data-yt="([^"]+)"/i);
+  if (ytButton) {
+    const id = ytButton[1] || ytButton[4];
+    const rawLabel = decodeHtmlEntities(ytButton[2] || ytButton[3] || "Watch on YouTube")
+      .replace(/^Play:?\s+(?:the\s+)?/i, "");
+    const label = rawLabel ? rawLabel[0].toUpperCase() + rawLabel.slice(1) : "Watch on YouTube";
+    return `Video: [${label}](https://www.youtube.com/watch?v=${id})`;
+  }
+  const ytEmbed = html.match(/youtube-nocookie\.com\/embed\/([a-zA-Z0-9_-]+)/);
+  if (ytEmbed) {
+    const title = decodeHtmlEntities(html.match(/<iframe[^>]*title="([^"]+)"/i)?.[1] || "Watch on YouTube");
+    return `Video: [${title}](https://www.youtube.com/watch?v=${ytEmbed[1]})`;
+  }
+
+  const figAria = html.match(/^<figure\b[^>]*\brole="img"[^>]*\baria-label="([^"]+)"/i)
+    ?? html.match(/^<figure\b[^>]*\baria-label="([^"]+)"[^>]*\brole="img"/i);
+  if (figAria) {
+    return `> ${decodeHtmlEntities(figAria[1]).trim()}`;
+  }
+
+  if (/class="fig mc-boss"/.test(html)) {
+    const title = inlineHtmlToMd(html.match(/<p class="mc-boss__title">([\s\S]*?)<\/p>/)?.[1] ?? "");
+    const rows = [...html.matchAll(/<li class="mc-boss__row">([\s\S]*?)<\/li>/g)].map(([, row]) => {
+      const label = inlineHtmlToMd(row.match(/<span class="mc-boss__label">([\s\S]*?)<\/span>/)?.[1] ?? "");
+      const val = inlineHtmlToMd(row.match(/<span class="mc-boss__val[^"]*">([\s\S]*?)<\/span>/)?.[1] ?? "");
+      return `${label} (${val})`;
+    });
+    const caption = inlineHtmlToMd(html.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/)?.[1] ?? "");
+    return [title && `**${title}:**`, rows.length ? `${rows.join(" → ")}.` : "", caption].filter(Boolean).join(" ");
+  }
+
+  if (/class="fig mc-tiers"/.test(html)) {
+    return [...html.matchAll(/<li class="mc-tiers__row[^"]*">([\s\S]*?)<\/li>/g)]
+      .map(([, row]) => {
+        const age = inlineHtmlToMd(row.match(/<span class="mc-tiers__age">([\s\S]*?)<\/span>/)?.[1] ?? "");
+        const meta = inlineHtmlToMd(row.match(/<span class="mc-tiers__meta">([\s\S]*?)<\/span>/)?.[1] ?? "");
+        const desc = inlineHtmlToMd(row.match(/<p class="mc-tiers__desc">([\s\S]*?)<\/p>/)?.[1] ?? "");
+        return `- **${age} (${meta}):** ${desc}`;
+      })
+      .join("\n");
+  }
+
+  if (/class="fig mc-toast-wrap"/.test(html)) {
+    const kicker = inlineHtmlToMd(html.match(/<p class="mc-toast__kicker">([\s\S]*?)<\/p>/)?.[1] ?? "");
+    const title = inlineHtmlToMd(html.match(/<p class="mc-toast__title">([\s\S]*?)<\/p>/)?.[1] ?? "");
+    const sub = inlineHtmlToMd(html.match(/<p class="mc-toast__sub">([\s\S]*?)<\/p>/)?.[1] ?? "");
+    return `> **${kicker}** ${title} — ${sub}.`;
+  }
+
+  if (/class="fig mc-/.test(html)) {
+    const blocks = [];
+    const kicker = html.match(/<p class="mc-section-kicker">([\s\S]*?)<\/p>/);
+    if (kicker) blocks.push(`**${inlineHtmlToMd(kicker[1])}:**`);
+    const items = [];
+    for (const [, titleHtml, bodyHtml] of html.matchAll(
+      /<p class="mc-[a-z-]+__(?:title|name)">([\s\S]*?)<\/p>\s*<p class="mc-[a-z-]+__(?:text|desc)">([\s\S]*?)<\/p>/g,
+    )) {
+      const t = inlineHtmlToMd(titleHtml);
+      const b = inlineHtmlToMd(bodyHtml);
+      items.push(`- **${t}:** ${/[.!?]$/.test(b) ? b : `${b}.`}`);
+    }
+    if (items.length) blocks.push(items.join("\n"));
+    const note = html.match(/<p class="mc-recipe__note">([\s\S]*?)<\/p>/);
+    if (note) blocks.push(inlineHtmlToMd(note[1]));
+    const stats = [...html.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd[^>]*>([\s\S]*?)<\/dd>/g)].map(
+      ([, dt, dd]) => `- **${inlineHtmlToMd(dt)}:** ${inlineHtmlToMd(dd)}`,
+    );
+    if (stats.length) blocks.push(stats.join("\n"));
+    return blocks.join("\n\n");
+  }
+
+  return "";
+}
+
+/** Convert figure placeholders into plain Markdown text for .md copies and RSS. */
 function blogProse(body) {
-  return String(body).replace(/^\{\{FIG_[A-Z0-9_]+\}\}\n?/gm, "").trim();
+  return String(body)
+    .replace(/^\{\{FIG_[A-Z0-9_]+\}\}$/gm, (token) => {
+      const file = BLOG_FIGURES[token];
+      return file ? figureToMarkdown(file) : "";
+    })
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 function renderPostMeta(post) {

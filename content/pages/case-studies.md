@@ -23,6 +23,7 @@ One line per item. Each Details page has the full story.
 - [Toma](../experience/toma/). A free, open-source Mac menu bar app built on ScreenCaptureKit that records a screen region as MP4, HEVC, or GIF, signed and notarized under 1 MB.
 - [Testectomy](https://github.com/felipebasurto/testectomy). Open-source agent skill that gates new tests at write time, prunes bloated suites down to real contracts, and moves intent into `SPEC.md`.
 - [FreshCtx](../experience/freshctx/). A local context engine for coding agents that refreshes stale file reads at the function level using Tree-sitter, verified byte for byte across 1,198 replayed OpenHands runs.
+- [Warbands](../blog/you-never-really-quit-minecraft/). An Age of Empires-style Minecraft mod published on CurseForge under CC0, built end to end by a coding agent (code, pixel art, 30 enemy camp layouts, four bosses, and 197 automated checks).
 - [SurvivorTiers](../experience/survivortiers/). A bilingual tier list for PokéSurvivor built from 308,600 games run on a Rust simulator and 2,000 sensitivity reruns.
 - [HabitDex](../experience/habitdex/). A Pokémon-style habit tracker for iPhone, with on-device data, optional CloudKit sync, and a PRO subscription.
 - [Audio Silence Remover](../experience/audio-silence-remover/). A free, open-source Mac app that removes dead air from spoken audio without leaving the Mac.

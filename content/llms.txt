@@ -1,6 +1,6 @@
 # Felipe Basurto
 
-> Felipe Basurto is an AI solutions architect based in Madrid, Spain. He builds production AI agents, retrieval systems, and internal tools, and has run technical pre-sales for LLM compression. He is open to full-time roles and project work. Contact: hello@felipebasurto.com.
+> Felipe Basurto is an AI Solutions Architect and Forward Deployed Engineer based in Madrid, Spain. He builds production AI agents, retrieval systems, and internal tools, and has run technical pre-sales for LLM compression. He is open to full-time roles and project work. Contact: hello@felipebasurto.com.
 
 ## Canonical source
 
@@ -23,7 +23,7 @@ He was a Solutions Architect at Multiverse Computing in Madrid from Nov 2025 to 
 
 He was a Data Scientist at AILY LABS from July 2023 to Nov 2025, progressing from Junior Data Scientist I to Mid Data Scientist. He built production AI for a Fortune 500 pharmaceutical company: LLM agents, a Graph RAG service over factory equipment manuals with source references, and optimized data pipelines on AWS. Earlier: Accenture (Salesforce developer), IE School of Science and Technology (Master's in Business Analytics and Big Data), Universidad de Burgos (Computer Science Engineering).
 
-Community: Part of the SpaceXSI Community. He started organizing Cursor community events in Madrid in May 2025 and later supported organizers across Europe, running Cursor and Grok Bot hackathons, meetups, and cafés across Spain.
+Community: Part of the SpaceXSI Community. He started organizing Cursor community events in Madrid in May 2025 and later supported organizers across Europe, running Cursor and Grok Bot hackathons, meetups, and cafés in Madrid, Barcelona, Valencia, Málaga, Granada, Mallorca, and A Coruña.
 
 Products: Encore: Concert Diary (iPhone, around 7,500 users and over 15,000 concerts logged; distribution through Fastlane short-form video run by a Grok Bot agent), HabitDex (iPhone), Audio Silence Remover (macOS, open source), Toma (macOS menu bar screen recorder, open source, 30+ GitHub stars), Warbands (Age of Empires-style Minecraft mod published on CurseForge under CC0), SurvivorTiers (simulation-based PokéSurvivor tier list built with a Rust simulator), and Musatro (browser roguelike). Tools: unslop-ui (agent skill that strips AI tells from interface and chart copy, 700+ GitHub stars), Viajante (flight and hotel search for the terminal, Python, and AI assistants over MCP; 60+ stars and ~5,000 monthly downloads across PyPI and npm), Testectomy (agent skill that gates and prunes test suites while moving intent into SPEC.md), FreshCtx (local context engine for coding agents), and contributions to herdr-fleet. Triple Check is his Spanish pop-rock band from Burgos, with over 1.7 million Spotify streams. The full project list is below.
 
@@ -56,57 +56,27 @@ A note on assessing AI around pharmaceutical operations is at https://felipebasu
 Generated from https://felipebasurto.com/projects/. First-person text ("me", "I") refers to Felipe Basurto. Private repositories have no source link.
 
 <!-- BEGIN PROJECTS -->
-### Featured
+### Active
 
-- Encore (2025, live): Concert diary for iPhone, over 2,700 accounts. Letterboxd for concerts. Log the artist, venue, photos, and videos on the way home, then get stats, a venue passport, and a year-end recap. Available in four languages. https://apps.apple.com/us/app/encore-concert-diary/id6748657647 https://encorearchives.com https://felipebasurto.com/experience/encore/
-- Viajante (2026, live): Flight and hotel search for the terminal and AI agents. Searches Google Flights, Google Hotels, and Booking.com from your own machine, with no API keys. Beyond plain search it finds the cheapest dates, explores destinations from an origin, checks Skiplagged hidden-city fares, and compares award points across transfer partners. Install from PyPI or npm, or run it with uvx. https://viajante.felipebasurto.com/ https://github.com/felipebasurto/viajante https://www.youtube.com/watch?v=AGTTvdJg-go https://www.youtube.com/watch?v=5NtCDFTk70Y
-- FreshCtx (2026, live): Keeps a coding agent's view of the code current. Before each model request, it swaps old file reads in the conversation for the current code, within a token budget. The saved conversation stays intact, and the measurements live in a separate research repo. https://github.com/felipebasurto/freshctx https://github.com/felipebasurto/freshctx-research https://felipebasurto.com/experience/freshctx/ https://www.youtube.com/watch?v=DIVOnXUCZkg
+- unslop-ui (2026): Agent skill that strips AI tells from UI and chart copy (700+ stars, 2k+ installs). Removes AI tells from interface copy, charts, and dashboards: eyebrows, numbering, botsplaining captions, decorative badges, and status dots, with opt-in --surface cleanup. Subtractive by default, tested in CI, and released under MIT. https://github.com/felipebasurto/unslop-ui https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui
+- Viajante (2026): Flight and hotel search for the terminal and AI agents (~5k downloads/mo). Searches Google Flights, Google Hotels, and Booking.com from your own machine with no API keys. Finds cheapest dates, explores destinations from an origin, checks Skiplagged fares, and compares award points. https://viajante.felipebasurto.com/ https://github.com/felipebasurto/viajante https://www.youtube.com/watch?v=AGTTvdJg-go https://www.youtube.com/watch?v=5NtCDFTk70Y https://felipebasurto.com/blog/viajante/
+- Encore (2025): Concert diary for iPhone, ~7,500 users. Letterboxd for concerts. Log the artist, venue, photos, and videos on the way home, then get stats, a venue passport, and a year-end recap in four languages. Around 7,500 users and over 15,000 concerts logged. https://apps.apple.com/us/app/encore-concert-diary/id6748657647 https://encorearchives.com https://felipebasurto.com/experience/encore/
+- Toma (2026): ⇧⌘4, but for video. Open-source Mac menu bar screen recorder. Press a shortcut, drag a rectangle, and save to MP4, HEVC, or GIF with a custom delta GIF encoder. Universal binary under 1 MB, signed and notarized by Apple, with no account or analytics. https://toma.felipebasurto.com/en/ https://github.com/felipebasurto/toma https://felipebasurto.com/experience/toma/
+- Testectomy (2026): Agent skill that prunes bloated test suites and moves intent into SPEC.md. Gates low-value tests at write time, cuts an existing suite down to the tests a reader cannot replace, moves intent into SPEC.md, bite-checks every kept test, and reports bugs the green suite hid. https://github.com/felipebasurto/testectomy https://www.skills.sh/felipebasurto/testectomy/testectomy
+- FreshCtx (2026): Keeps a coding agent's view of the code current. Before each model request, swaps stale file reads in the conversation for current functions within a token budget. The saved conversation stays intact for debugging and replay. 78% of 67,074 public OpenHands runs sent stale code. Every piece FreshCtx inserted across 1,198 replays matched disk byte for byte. https://github.com/felipebasurto/freshctx https://github.com/felipebasurto/freshctx-research https://felipebasurto.com/experience/freshctx/ https://www.youtube.com/watch?v=DIVOnXUCZkg https://felipebasurto.com/blog/model-context-is-not-static/
 
 ### Also shipped
 
-- HabitDex (2025, live): Pokémon-style habit tracker for iPhone. Check-ins give your companion XP, and streaks unlock and evolve new creatures. Habit data stays on the device, with optional CloudKit sync. Designed by Miguel Ferrer (LinkedIn), built by me. https://apps.apple.com/us/app/habitdex/id6755887620 https://felipebasurto.com/experience/habitdex/
-- Audio Silence Remover (2026, live): Mac app that cuts dead air from voiceovers. Set a decibel threshold and a minimum pause, and it removes or shortens every silence, then exports a new MP3. No account or analytics, and the App Store build shares one codebase with the GitHub repository. https://apps.apple.com/us/app/audio-silence-remover/id6763403196?mt=12 https://github.com/felipebasurto/silence-remover https://felipebasurto.com/experience/audio-silence-remover/
-- Toma (2026, live): Mac menu bar app that records a screen region as MP4, HEVC or GIF. Press a shortcut, drag a rectangle, and it records. It saves to MP4, HEVC or GIF, with no account, no analytics, and no editor. Free and open source under MIT. https://toma.felipebasurto.com/en/ https://github.com/felipebasurto/toma https://felipebasurto.com/experience/toma/
-- SurvivorTiers (2026, live): Simulation-based tier list for the fan game PokéSurvivor. Ranks all 966 Pokémon in five tiers. A bot plays the game with each one, a model scores stats, moves, and types, and the whole method reruns 2,000 times under shifted assumptions to give each rank a range. Static and bilingual, with CSV and JSON data files and an llms.txt for AI agents. https://survivortiers.pages.dev/en/ https://survivortiers.pages.dev/en/metodo https://github.com/felipebasurto/survivortiers https://felipebasurto.com/experience/survivortiers/
-- Musatro (2026, live): Browser roguelike built on the card game Mus. The four Mus lances with a run structure borrowed from Balatro: eight antes, 21 items, and 10 bosses. Strict TypeScript with no framework, and Vitest covers scoring and item order. https://musatro.felipebasurto.com/ https://github.com/felipebasurto/musatro https://felipebasurto.com/experience/musatro/
-- herdr-fleet (2026, live, contributor): Runs several coding agents in parallel. An orchestrator for running Claude, Codex, Cursor, and other agent CLIs side by side in Herdr panes, reporting through files. Created by Dmitrii Stovpets (GitHub). I contributed two merged pull requests: support for more agent kinds, model discovery from each CLI, a run index, and robustness fixes. https://github.com/Dimabytes/herdr-fleet https://github.com/Dimabytes/herdr-fleet/pulls?q=is%3Apr+author%3Afelipebasurto
-- Plugin Factory (2026, live): Turns client information into a Claude plugin. Drop in any client information and get a ready-to-install Claude plugin in your workspace. It installs from its own marketplace in Claude Code and also loads in Cursor. https://github.com/felipebasurto/plugin-factory
+- HabitDex (2025): Pokémon-style habit tracker for iPhone. Check-ins give your companion XP, and streaks unlock and evolve new creatures. Habit data stays on the device, with optional CloudKit sync. Designed by Miguel Ferrer (LinkedIn), built by me. https://apps.apple.com/us/app/habitdex/id6755887620 https://felipebasurto.com/experience/habitdex/
+- Audio Silence Remover (2026): Mac app that cuts dead air from voiceovers. Set a decibel threshold and a minimum pause to remove or shorten silences and export a clean MP3. No account or analytics. https://apps.apple.com/us/app/audio-silence-remover/id6763403196?mt=12 https://github.com/felipebasurto/silence-remover https://felipebasurto.com/experience/audio-silence-remover/
+- Warbands (2026): Age of Empires-style Minecraft mod with towns, armies, and guarded camps. Found a medieval town, advance through three ages, train six unit types, and command armies with a War Horn to conquer guarded camps and defend against raids. Published on CurseForge under CC0. https://www.curseforge.com/minecraft/mc-mods/warbands https://github.com/felipebasurto/warbands https://www.youtube.com/watch?v=vpgA9Skkru4 https://felipebasurto.com/blog/you-never-really-quit-minecraft/
+- SurvivorTiers (2026): Simulation-based tier list for PokéSurvivor (308,600 Rust-simulated games). Ranks all 966 Pokémon in five tiers using 308,600 games on a Rust simulator and 2,000 sensitivity reruns. Static and bilingual, with CSV, JSON, and an llms.txt for AI agents. https://survivortiers.pages.dev/en/ https://survivortiers.pages.dev/en/metodo https://github.com/felipebasurto/survivortiers https://felipebasurto.com/experience/survivortiers/
+- Musatro (2026): Browser roguelike built on the card game Mus. The four Mus lances with a run structure borrowed from Balatro: eight antes, 21 items, and 10 bosses. Strict TypeScript with no framework, tested with Vitest. https://musatro.felipebasurto.com/ https://github.com/felipebasurto/musatro https://felipebasurto.com/experience/musatro/
+- herdr-fleet (2026, contributor): Runs several coding agents in parallel. Orchestrates Claude, Codex, Cursor, and other agent CLIs side by side in Herdr panes. Created by Dmitrii Stovpets (GitHub); I contributed two merged PRs for agent kinds, model discovery, and a run index. https://github.com/Dimabytes/herdr-fleet https://github.com/Dimabytes/herdr-fleet/pulls?q=is%3Apr+author%3Afelipebasurto
 
 ### Music
 
-- Triple Check (2020, live): Spanish pop-rock band, 1.7M Spotify streams. Three school friends from Burgos: me, Miguel Ferrer, and Diego Garrido. I handle production, mixing, and lyrics. No label, and several tracks have over 100,000 streams each. https://open.spotify.com/artist/2uGutUfLOfafsa8NLUjdzR https://felipebasurto.com/triplecheck/
-
-### Experiments and demos
-
-- Cue (2026, in development): On-device meeting recorder for the Mac. Records the microphone and system audio together and transcribes on the device through a native Swift helper built on transcribe.cpp.
-- Warbands (2026, in development): Minecraft mod with towns, armies, and guarded camps. Found a town, advance through three ages, train six unit types, and command them with a War Horn to take guarded camps and defend against raids. Built with Claude Code, released under CC0. Beta in preparation. https://github.com/felipebasurto/warbands https://www.youtube.com/watch?v=vpgA9Skkru4
-- Underscore (2026, demo): Original music scored to your video edit. Mark in and out inside the video editor, press generate, and get an original track that lasts exactly that long and changes where the video changes.
-- Roamly (2026, demo, 2nd place): Voice travel buddy for iPhone. Talk to a travel buddy by voice, built on ElevenLabs Agents. Built in 2.5 hours at the ElevenLabs x Enzo Ventures Build Night in Madrid, in a team of three formed on the night, and placed second. https://luma.com/6mabnyq2
-- Automatic Farms (2026, demo): Minecraft mod that builds survival farms. Place a controller, pick a blueprint, load the materials, and it builds the farm block by block. Blueprints include a mob drop tower, an iron golem farm, a creeper gunpowder chamber, and a Nether gold farm.
-
-### Earlier prototypes
-
-- Ultramar AI (2026, archived): Offline travel assistant on local models. Chat, translation, and photo questions run on local Qwen and Gemma models, with Apple Intelligence as a fallback, so it works on a plane or while roaming. https://github.com/felipebasurto/ultramar
-- SimpleIndieBudget (2025, archived): Budget tracker for indie app makers. Tracks subscriptions, recurring costs, and revenue estimates for indie app makers, with CSV import.
-- ViralSlide (2025, archived): TikTok slideshow generator with AI hooks. AI-written hooks and reusable slideshow formats, in English and Spanish. Built in two afternoons. https://viralslide.lovable.app/
-- FancyDocuments (2025, archived): Turns plain text into designed documents. Upload plain text, Word, or Markdown and get a designed document, with a live preview and credit-based pricing.
-- Katarite (2025, archived): Illustrated AI bedtime stories for children. Personalized stories with generated images, accounts, and a subscription.
-- IdeasHub (2025, archived): Project docs workspace with AI drafting. Structured docs for software, hardware, and service projects, with a Markdown editor and AI-drafted sections.
-- Kalki (2025, archived): Calorie and weight tracker for iPhone. Food logging, weight charts, BMR and TDEE goals, and achievements.
-- ChatHerencias (2025, archived): AI assistant for Spanish inheritance law. One free consultation, then paid credits through Stripe.
-
-### University work
-
-- tfl-data-pipeline: Data pipeline on TfL data with NiFi, Hadoop, and Spark.
-- titanic-analysis: Titanic data analysis and missing-value imputation.
-- perceptron-with-svms: Perceptron and SVM classifiers, in Spanish.
-- employee-attrition: Employee attrition prediction with iterative sampling.
-- fifa-22-ml: Predicting FIFA Ultimate Team 22 ratings from stats.
-- rental-bikes-dashboard: Bike rental ML dashboard with PyCaret and Streamlit.
-- tokyo-2021-eda: Tokyo 2020 Olympics EDA and Looker Studio dashboard.
-- uber-madrid-dashboard: Streamlit dashboard of Uber trips in Madrid.
-- matlab-video-processing: Video and image processing in MATLAB with CUDA.
-- scikit-image-processing: Image editing with scikit-image.
+- Triple Check (2020): Spanish pop-rock band, 1.7M Spotify streams. Three school friends from Burgos: me, Miguel Ferrer, and Diego Garrido. I handle production, mixing, and lyrics. No label, and several tracks have over 100,000 streams each. Over 1.7M Spotify streams, with no label. https://open.spotify.com/artist/2uGutUfLOfafsa8NLUjdzR https://felipebasurto.com/triplecheck/
 
 ### Videos
 
@@ -122,6 +92,8 @@ Generated from https://felipebasurto.com/projects/. First-person text ("me", "I"
 
 Index: https://felipebasurto.com/blog/ · Markdown: https://felipebasurto.com/blog/index.md · RSS: https://felipebasurto.com/blog/feed.xml
 
+- 2026-11-22: You never really quit Minecraft. I discovered Minecraft at twelve on version 1.0.0 and had not written Java since a university chess assignment. A coding agent built Warbands from scratch: the code, the pixel art, an in-game guide, 30 enemy camp layouts, four bosses and its own automated tests. I did not read a single line of code. https://felipebasurto.com/blog/you-never-really-quit-minecraft/ · Markdown: https://felipebasurto.com/blog/you-never-really-quit-minecraft.md
+- 2026-10-29: The travelling salesman problem, with prices. Viajante gives any AI assistant live flight and hotel prices. How I decoded Google Flights' undocumented protobuf, how it runs where there is no MCP, and where I think travel software is going. https://felipebasurto.com/blog/viajante/ · Markdown: https://felipebasurto.com/blog/viajante.md
 - 2026-09-23: Model context is not static. In 78% of 67,074 public coding-agent runs, the agent kept re-sending code that its own edit had made stale. I built a context engine, based on the CORVUS paper, that keeps that code current. It works byte for byte, but the model did not reliably do better, and requests did not get cheaper. https://felipebasurto.com/blog/model-context-is-not-static/ · Markdown: https://felipebasurto.com/blog/model-context-is-not-static.md
 <!-- END BLOG -->
 
