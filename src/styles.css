@@ -4353,6 +4353,7 @@ h4.md-heading {
 }
 
 .proj-badges {
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -4388,11 +4389,12 @@ h4.md-heading {
 
 .proj-row {
   display: grid;
-  grid-template-columns: 24ch minmax(0, 1fr) auto;
+  grid-template-columns: 26ch minmax(0, 1fr) auto;
   gap: 0.15rem 1.25ch;
   align-items: baseline;
   padding-block: 0.65rem;
   border-block-end: 1px solid var(--hairline);
+  font-size: 0.92rem;
 }
 
 .proj-row:last-child {
@@ -4410,9 +4412,13 @@ h4.md-heading {
   font-variant-numeric: tabular-nums;
 }
 
-.proj-row__links {
-  grid-column: 2 / -1;
+.proj-row__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.25ch;
   font-size: 0.85rem;
+  grid-column: 2 / -1;
 }
 
 .proj-row__name--wide {
@@ -4427,9 +4433,23 @@ h4.md-heading {
   .proj-row__name--wide,
   .proj-row__tagline,
   .proj-row__meta,
-  .proj-row__links {
+  .proj-row__foot {
     grid-column: 1;
     text-align: start;
+  }
+
+  /* Name and meta share the first line, so a lone year never takes its own row. */
+  .proj-row:not(.proj-row--video) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .proj-row:not(.proj-row--video) .proj-row__meta {
+    grid-area: 1 / 2;
+    text-align: end;
+  }
+
+  .proj-row:not(.proj-row--video) :is(.proj-row__tagline, .proj-row__foot) {
+    grid-column: 1 / -1;
   }
 }
 /* @end:projects */

@@ -1,51 +1,10 @@
 {
   "groups": [
     {
-      "name": "active",
-      "title": "Active",
+      "name": "apps",
+      "title": "Apps and tools",
       "layout": "featured",
       "items": [
-        {
-          "name": "unslop-ui",
-          "slug": "unslop-ui",
-          "icon": "assets/projects/unslop-ui.svg",
-          "kind": "tool",
-          "tagline": "Agent skill that strips AI tells from UI and chart copy (700+ stars, 2k+ installs)",
-          "featured": true,
-          "platform": "Agent skill",
-          "year": "2026",
-          "href": "https://github.com/felipebasurto/unslop-ui",
-          "stack": [
-            "Python",
-            "Agent Skills",
-            "Claude Code",
-            "Codex",
-            "MIT"
-          ],
-          "summary_md": "Removes AI tells from interface copy, charts, and dashboards: eyebrows, numbering, botsplaining captions, decorative badges, and status dots, with opt-in `--surface` cleanup. Subtractive by default, tested in CI, and released under MIT.",
-          "badges": [
-            {
-              "alt": "GitHub stars",
-              "src": "https://img.shields.io/github/stars/felipebasurto/unslop-ui?style=flat-square&label=stars",
-              "href": "https://github.com/felipebasurto/unslop-ui"
-            },
-            {
-              "alt": "skills.sh installs",
-              "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fskills.sh%2Fapi%2Fsearch%3Fq%3Dfelipebasurto%2Funslop-ui%2Funslop-ui&query=%24.skills%5B0%5D.installs&label=skills.sh&suffix=%20installs&style=flat-square",
-              "href": "https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui"
-            }
-          ],
-          "links": [
-            {
-              "label": "GitHub",
-              "href": "https://github.com/felipebasurto/unslop-ui"
-            },
-            {
-              "label": "skills.sh",
-              "href": "https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui"
-            }
-          ]
-        },
         {
           "name": "Viajante",
           "slug": "viajante",
@@ -173,46 +132,6 @@
           ]
         },
         {
-          "name": "Testectomy",
-          "slug": "testectomy",
-          "icon": "assets/projects/testectomy.png",
-          "kind": "tool",
-          "tagline": "Agent skill that prunes bloated test suites and moves intent into SPEC.md",
-          "featured": true,
-          "platform": "Agent skill",
-          "year": "2026",
-          "href": "https://github.com/felipebasurto/testectomy",
-          "stack": [
-            "Agent Skills",
-            "Claude Code",
-            "Codex",
-            "MIT"
-          ],
-          "summary_md": "Gates low-value tests at write time, cuts an existing suite down to the tests a reader cannot replace, moves intent into `SPEC.md`, bite-checks every kept test, and reports bugs the green suite hid.",
-          "badges": [
-            {
-              "alt": "GitHub stars",
-              "src": "https://img.shields.io/github/stars/felipebasurto/testectomy?style=flat-square&label=stars",
-              "href": "https://github.com/felipebasurto/testectomy"
-            },
-            {
-              "alt": "skills.sh installs",
-              "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fskills.sh%2Fapi%2Fsearch%3Fq%3Dfelipebasurto%2Ftestectomy%2Ftestectomy&query=%24.skills%5B0%5D.installs&label=skills.sh&suffix=%20installs&style=flat-square",
-              "href": "https://www.skills.sh/felipebasurto/testectomy/testectomy"
-            }
-          ],
-          "links": [
-            {
-              "label": "GitHub",
-              "href": "https://github.com/felipebasurto/testectomy"
-            },
-            {
-              "label": "skills.sh",
-              "href": "https://www.skills.sh/felipebasurto/testectomy/testectomy"
-            }
-          ]
-        },
-        {
           "name": "FreshCtx",
           "slug": "freshctx",
           "kind": "tool",
@@ -246,6 +165,199 @@
             {
               "label": "Video",
               "href": "https://www.youtube.com/watch?v=DIVOnXUCZkg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ps4",
+      "title": "PS4 homebrew",
+      "layout": "featured",
+      "items": [
+        {
+          "name": "Caliza",
+          "slug": "caliza",
+          "icon": "assets/projects/caliza.png",
+          "kind": "app",
+          "tagline": "Native PlayStation 2 emulator for PS4",
+          "platform": "PS4",
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/caliza",
+          "stack": [
+            "C++",
+            "Vulkan",
+            "PCSX2",
+            "GPL-3.0"
+          ],
+          "summary_md": "Experimental port of PCSX2 with a gamepad-first interface and a web companion panel on the local network. The package builds with OpenOrbis; validation on real PS4 hardware is still in progress.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/caliza?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/caliza"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/caliza"
+            },
+            {
+              "label": "Releases",
+              "href": "https://github.com/felipebasurto/caliza/releases"
+            }
+          ]
+        },
+        {
+          "name": "Lodestar",
+          "slug": "lodestar",
+          "icon": "assets/projects/lodestar.svg",
+          "kind": "tool",
+          "tagline": "Homebrew package manager for jailbroken PS4 consoles",
+          "platform": "PS4",
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/Lodestar-PS4",
+          "stack": [
+            "C",
+            "Python",
+            "JavaScript",
+            "GPL-3.0"
+          ],
+          "summary_md": "Mounts PS4 packages from USB or console storage without installing them, managed from a web panel or an on-console app. Started as a port of gasb07's PS4Mount ([GitHub](https://github.com/gasb07/ps4mount)), independent since 2.0.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/Lodestar-PS4?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/Lodestar-PS4"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/Lodestar-PS4"
+            },
+            {
+              "label": "Releases",
+              "href": "https://github.com/felipebasurto/Lodestar-PS4/releases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "skills",
+      "title": "Agent skills",
+      "layout": "rows",
+      "items": [
+        {
+          "name": "unslop-ui",
+          "slug": "unslop-ui",
+          "icon": "assets/projects/unslop-ui.svg",
+          "kind": "tool",
+          "tagline": "Agent skill that strips AI tells from UI and chart copy",
+          "proof": "Over 1,000 GitHub stars and 3,500 installs.",
+          "featured": true,
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/unslop-ui",
+          "stack": [
+            "Python",
+            "Agent Skills",
+            "Claude Code",
+            "Codex",
+            "MIT"
+          ],
+          "summary_md": "Removes AI tells from interface copy, charts, and dashboards: eyebrows, numbering, botsplaining captions, decorative badges, and status dots, with opt-in `--surface` cleanup. Subtractive by default, tested in CI, and released under MIT.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/unslop-ui?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/unslop-ui"
+            },
+            {
+              "alt": "skills.sh installs",
+              "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fskills.sh%2Fapi%2Fsearch%3Fq%3Dfelipebasurto%2Funslop-ui%2Funslop-ui&query=%24.skills%5B0%5D.installs&label=skills.sh&suffix=%20installs&style=flat-square",
+              "href": "https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/unslop-ui"
+            },
+            {
+              "label": "skills.sh",
+              "href": "https://www.skills.sh/felipebasurto/unslop-ui/unslop-ui"
+            }
+          ]
+        },
+        {
+          "name": "Testectomy",
+          "slug": "testectomy",
+          "icon": "assets/projects/testectomy.png",
+          "kind": "tool",
+          "tagline": "Agent skill that prunes bloated test suites and moves intent into SPEC.md",
+          "featured": true,
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/testectomy",
+          "stack": [
+            "Agent Skills",
+            "Claude Code",
+            "Codex",
+            "MIT"
+          ],
+          "summary_md": "Gates low-value tests at write time, cuts an existing suite down to the tests a reader cannot replace, moves intent into `SPEC.md`, bite-checks every kept test, and reports bugs the green suite hid.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/testectomy?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/testectomy"
+            },
+            {
+              "alt": "skills.sh installs",
+              "src": "https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fskills.sh%2Fapi%2Fsearch%3Fq%3Dfelipebasurto%2Ftestectomy%2Ftestectomy&query=%24.skills%5B0%5D.installs&label=skills.sh&suffix=%20installs&style=flat-square",
+              "href": "https://www.skills.sh/felipebasurto/testectomy/testectomy"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/testectomy"
+            },
+            {
+              "label": "skills.sh",
+              "href": "https://www.skills.sh/felipebasurto/testectomy/testectomy"
+            }
+          ]
+        },
+        {
+          "name": "undecree",
+          "slug": "undecree",
+          "icon": "assets/projects/undecree.svg",
+          "kind": "tool",
+          "tagline": "Agent skill that finds one-off comments turned into permanent agent rules",
+          "featured": true,
+          "year": "2026",
+          "href": "https://github.com/felipebasurto/undecree",
+          "stack": [
+            "Python",
+            "Agent Skills",
+            "Claude Code",
+            "Codex",
+            "MIT"
+          ],
+          "summary_md": "Scans `CLAUDE.md`, `AGENTS.md`, and memory files for absolute rules that lost their context, proposes a rewrite for each, and applies only what you keep, rewrite, or delete.",
+          "badges": [
+            {
+              "alt": "GitHub stars",
+              "src": "https://img.shields.io/github/stars/felipebasurto/undecree?style=flat-square&label=stars",
+              "href": "https://github.com/felipebasurto/undecree"
+            }
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "href": "https://github.com/felipebasurto/undecree"
             }
           ]
         }

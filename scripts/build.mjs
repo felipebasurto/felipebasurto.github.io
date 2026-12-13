@@ -405,7 +405,8 @@ function renderProjectRow(item, relPrefix) {
     ? `<img class="md-logo" src="${escapeAttr(relPrefix + item.icon)}" alt="" loading="lazy" decoding="async" width="20" height="20" />`
     : "";
   const name = item.href ? renderProjectLink({ label: item.name, href: item.href }, item.name, relPrefix) : escapeHtml(item.name);
-  return `<li class="proj-row"><span class="proj-row__name">${icon}${name}</span><span class="proj-row__tagline">${escapeHtml(item.tagline)}</span><span class="proj-row__meta">${renderMeta(item)}</span><span class="proj-row__links">${renderProjectLinks(item, relPrefix)}</span></li>`;
+  const badges = item.badges?.length ? `<span class="proj-badges">${item.badges.map(renderBadge).join("")}</span>` : "";
+  return `<li class="proj-row"><span class="proj-row__name">${icon}${name}</span><span class="proj-row__tagline">${escapeHtml(item.tagline)}</span><span class="proj-row__meta">${renderMeta(item)}</span><span class="proj-row__foot">${badges}<span>${renderProjectLinks(item, relPrefix)}</span></span></li>`;
 }
 
 /** Videos: one aligned row per video. */

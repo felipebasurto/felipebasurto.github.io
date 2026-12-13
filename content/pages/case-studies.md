@@ -17,7 +17,7 @@ One line per item. Each Details page has the full story.
 
 ## Products and tools
 
-- [unslop-ui](https://github.com/felipebasurto/unslop-ui). Open-source agent skill with over 700 GitHub stars that strips AI-generated tells from interface copy, charts, and dashboards, with opt-in surface cleanup.
+- [unslop-ui](https://github.com/felipebasurto/unslop-ui). Open-source agent skill with over 1,000 GitHub stars that strips AI-generated tells from interface copy, charts, and dashboards, with opt-in surface cleanup.
 - [Viajante](../blog/viajante/). Open-source flight and hotel search for the terminal, Python, and AI assistants over MCP (~5,000 monthly downloads across PyPI and npm), decoding Google Flights' `tfs` protobuf directly with no API keys.
 - [Encore](../experience/encore/). An independent iPhone concert diary, live since May 2025, with around 7,500 users and over 15,000 concerts logged. Grows through short-form video that a Grok Bot agent runs through Fastlane, with no paid ads.
 - [Toma](../experience/toma/). A free, open-source Mac menu bar app built on ScreenCaptureKit that records a screen region as MP4, HEVC, or GIF, signed and notarized under 1 MB.
