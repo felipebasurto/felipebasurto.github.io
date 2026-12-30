@@ -4,7 +4,8 @@ description: "I gave an old YouTube channel to two AI agents and we posted 77 vi
 summary: "I gave an old YouTube channel to two AI agents. They made 77 videos, which got 197,793 views and 102 followers."
 date: 2026-12-30
 cover: /assets/blog/seventy-seven-ai-shorts/cover.svg
-og_image: /assets/blog/seventy-seven-ai-shorts/og.png
+og_image: /assets/blog/seventy-seven-ai-shorts/share.jpg
+og_image_alt: "I posted 77 AI Shorts and got 102 followers, next to three video frames: Caligula's horse in the senate, a toy Count Dooku and a pink map of Florida."
 cover_alt: "Three staggered 9:16 vertical Short frames on a dark canvas, with a green procedural toy character on an isometric stage, safe-zone guides, and karaoke subtitle bars in the front frame."
 tags: AI agents, Short-form video, Content
 draft: false

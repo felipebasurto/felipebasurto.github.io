@@ -1431,6 +1431,7 @@ function loadBlogPosts() {
       cover,
       coverAlt: meta.cover_alt,
       ogImage,
+      ogImageAlt: meta.og_image_alt || meta.cover_alt,
       tags: String(meta.tags ?? "")
         .split(",")
         .map((t) => t.trim())
@@ -1659,7 +1660,7 @@ function buildBlogPostingJsonLd(post) {
     headline: post.title,
     description: post.description,
     url,
-    image: imageObject(post.ogImage, post.coverAlt),
+    image: imageObject(post.ogImage, post.ogImageAlt),
     datePublished: post.date,
     dateModified: post.updated,
     wordCount: post.words,
@@ -1694,7 +1695,7 @@ function buildBlogIndexJsonLd(posts) {
         isPartOf: { "@id": `${SITE}/#website` },
         about: { "@id": `${SITE}/blog/#blog` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
-        ...(latest ? { primaryImageOfPage: imageObject(latest.ogImage, latest.coverAlt) } : {}),
+        ...(latest ? { primaryImageOfPage: imageObject(latest.ogImage, latest.ogImageAlt) } : {}),
       },
       breadcrumbList(
         [
@@ -1722,7 +1723,7 @@ function buildBlogPostJsonLd(post) {
         description: post.description,
         inLanguage: "en",
         isPartOf: { "@id": `${SITE}/blog/#blog` },
-        primaryImageOfPage: imageObject(post.ogImage, post.coverAlt),
+        primaryImageOfPage: imageObject(post.ogImage, post.ogImageAlt),
         breadcrumb: { "@id": `${url}#breadcrumb` },
         mainEntity: { "@id": `${url}#article` },
       },
@@ -1744,7 +1745,7 @@ function blogIndexHead(posts) {
   const latest = posts.find((post) => !post.draft);
   return headTags([
     ...siteShareMeta(),
-    ...(latest ? imageMetaTags(latest.ogImage, latest.coverAlt) : []),
+    ...(latest ? imageMetaTags(latest.ogImage, latest.ogImageAlt) : []),
     `<link rel="alternate" type="text/markdown" href="${blogMarkdownUrl()}" title="Markdown" />`,
   ]);
 }
@@ -1756,7 +1757,7 @@ function blogPostHead(post) {
     `<meta property="article:modified_time" content="${post.updated}T00:00:00Z" />`,
     `<meta property="article:author" content="${SITE}/#person" />`,
     ...post.tags.map((tag) => `<meta property="article:tag" content="${escapeAttr(tag)}" />`),
-    ...imageMetaTags(post.ogImage, post.coverAlt),
+    ...imageMetaTags(post.ogImage, post.ogImageAlt),
     ...(post.draft ? [] : [`<link rel="alternate" type="text/markdown" href="${blogMarkdownUrl(post.slug)}" title="Markdown" />`]),
   ]);
 }
@@ -2002,13 +2003,13 @@ function writeSitemap(posts) {
     pushUrl(`${SITE}/blog/`, "0.7", latest.updated, {
       loc: absOgImage(latest.ogImage),
       title: BLOG_TITLE,
-      caption: latest.coverAlt,
+      caption: latest.ogImageAlt,
     });
     for (const post of published) {
       pushUrl(blogPostUrl(post), "0.6", post.updated, {
         loc: absOgImage(post.ogImage),
         title: post.title,
-        caption: post.coverAlt,
+        caption: post.ogImageAlt,
       });
     }
   }
