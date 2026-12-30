@@ -509,6 +509,19 @@ export const BLOG_FIGURES = {
   "{{FIG_WARBANDS_FUZZ}}": "blog/warbands-fuzz.html",
   "{{FIG_WARBANDS_HORN}}": "blog/warbands-horn.html",
   "{{FIG_WARBANDS_TRAPS}}": "blog/warbands-traps.html",
+  "{{FIG_HISTOPIA_2024}}": "blog/histopia-2024.html",
+  "{{FIG_HISTOPIA_SHORTS}}": "blog/histopia-shorts.html",
+  "{{FIG_HISTOPIA_ENDINGS}}": "blog/histopia-endings.html",
+  "{{FIG_HISTOPIA_REMAKE}}": "blog/histopia-remake.html",
+  "{{FIG_HISTOPIA_PIPELINE}}": "blog/histopia-pipeline.html",
+  "{{FIG_HISTOPIA_BUGS}}": "blog/histopia-bugs.html",
+  "{{FIG_HISTOPIA_GATES}}": "blog/histopia-gates.html",
+  "{{FIG_HISTOPIA_PLATFORMS}}": "blog/histopia-platforms.html",
+  "{{FIG_HISTOPIA_TOPICS}}": "blog/histopia-topics.html",
+  "{{FIG_HISTOPIA_FOLLOWERS}}": "blog/histopia-followers.html",
+  "{{FIG_HISTOPIA_TIMELINE}}": "blog/histopia-timeline.html",
+  "{{FIG_HISTOPIA_VERDICT}}": "blog/histopia-verdict.html",
+  "{{FIG_HISTOPIA_SCORECARD}}": "blog/histopia-scorecard.html",
 };
 
 export function loadDiagram(filename) {

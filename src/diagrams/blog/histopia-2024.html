@@ -1,0 +1,24 @@
+<figure class="fig fig-video">
+  <div class="fig-video__frame">
+    <button type="button" class="fig-video__poster" data-yt="mlWx_mYYwNY" aria-label="Play the 2024 Histopia video: What if the Mongol Empire invaded Europe?">
+      <img src="https://i.ytimg.com/vi/mlWx_mYYwNY/maxresdefault.jpg" alt="Thumbnail of the 2024 Midjourney slideshow What if the Mongol Empire invaded Europe?" loading="lazy" decoding="async" width="1280" height="720" />
+      <span class="fig-video__play" aria-hidden="true"></span>
+    </button>
+  </div>
+  <figcaption class="fig__caption">What if the Mongol Empire invaded Europe? from July 2024. Four and a half minutes of still pictures. We also cut it into nine Shorts.</figcaption>
+  <noscript><p class="fig__caption"><a href="https://www.youtube.com/watch?v=mlWx_mYYwNY">Watch What if the Mongol Empire invaded Europe? on YouTube</a>.</p></noscript>
+</figure>
+<script>
+document.querySelectorAll(".fig-video__poster:not([data-bound])").forEach((button) => {
+  button.dataset.bound = "";
+  button.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0`;
+    frame.title = button.getAttribute("aria-label");
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    button.replaceWith(frame);
+  });
+});
+</script>

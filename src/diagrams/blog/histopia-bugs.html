@@ -1,0 +1,76 @@
+<figure class="fig hs-bugs" role="img" aria-label="Five real bugs our automated pipeline hit and fixed: sliced word endings, loud music, a false physics pass, backwards phones, and a rule that banned a second joke.">
+  <ul class="hs-bugs__list">
+    <li class="hs-bugs__item">
+      <svg class="hs-bugs__art" viewBox="0 0 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="28" x2="8" y2="28" />
+        <line x1="14" y1="19" x2="14" y2="37" />
+        <line x1="20" y1="13" x2="20" y2="43" />
+        <line x1="26" y1="21" x2="26" y2="35" />
+        <line x1="34" y1="10" x2="34" y2="46" stroke="var(--syn-marker)" stroke-dasharray="4 3" />
+        <line x1="42" y1="24" x2="42" y2="32" opacity="0.35" />
+        <line x1="48" y1="26" x2="48" y2="30" opacity="0.35" />
+      </svg>
+      <div class="hs-bugs__body">
+        <p class="hs-bugs__title">Chopped word endings</p>
+        <p class="hs-bugs__desc">Our silence trimmer cut the "s" off "coins" and "pizzas". Fixed by trimming only the start and end of each take.</p>
+      </div>
+    </li>
+
+    <li class="hs-bugs__item">
+      <svg class="hs-bugs__art" viewBox="0 0 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="10" y="10" width="12" height="36" rx="2" stroke="var(--syn-marker)" />
+        <rect x="34" y="30" width="12" height="16" rx="2" stroke="var(--syn-list)" />
+        <line x1="6" y1="46" x2="50" y2="46" opacity="0.45" />
+      </svg>
+      <div class="hs-bugs__body">
+        <p class="hs-bugs__title">Music louder than the voice</p>
+        <p class="hs-bugs__desc">Episode 5 drowned out the narrator. Fixed with an automatic check that ducks the music whenever someone speaks.</p>
+      </div>
+    </li>
+
+    <li class="hs-bugs__item">
+      <svg class="hs-bugs__art" viewBox="0 0 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="22" cy="28" r="14" />
+        <line x1="22" y1="28" x2="22" y2="19" />
+        <line x1="22" y1="28" x2="48" y2="28" stroke="var(--syn-marker)" />
+        <circle cx="42" cy="19" r="4" />
+        <line x1="42" y1="23" x2="42" y2="41" />
+      </svg>
+      <div class="hs-bugs__body">
+        <p class="hs-bugs__title">The green check that lied</p>
+        <p class="hs-bugs__desc">On the French 10-hour clock episode, physics checked PASS even though collisions were off, and a clock hand sliced right through a minister. Fixed by inspecting the final exported video.</p>
+      </div>
+    </li>
+
+    <li class="hs-bugs__item">
+      <svg class="hs-bugs__art" viewBox="0 0 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="20" cy="21" r="7" />
+        <path d="M12 44 C12 34 28 34 28 44" />
+        <rect x="33" y="16" width="13" height="22" rx="2.5" stroke="var(--syn-marker)" />
+        <line x1="37" y1="22" x2="42" y2="22" stroke="var(--syn-marker)" />
+        <line x1="37" y1="27" x2="42" y2="27" stroke="var(--syn-marker)" />
+      </svg>
+      <div class="hs-bugs__body">
+        <p class="hs-bugs__title">Phones held backwards</p>
+        <p class="hs-bugs__desc">Characters held phones screen-out toward the camera instead of their own face. Visual prop sheets caught it on sight.</p>
+        <div class="hs-phone-strip">
+          <img src="/assets/blog/seventy-seven-ai-shorts/phone-backwards.webp" alt="Characters holding 3D phones backwards with the screen facing the camera" loading="lazy" decoding="async" width="1600" height="521" />
+        </div>
+      </div>
+    </li>
+
+    <li class="hs-bugs__item">
+      <svg class="hs-bugs__art" viewBox="0 0 56 56" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="28" cy="28" r="16" />
+        <circle cx="22.5" cy="24" r="1.5" fill="currentColor" stroke="none" />
+        <circle cx="33.5" cy="24" r="1.5" fill="currentColor" stroke="none" />
+        <path d="M21 33 Q28 39 35 33" />
+        <line x1="14" y1="14" x2="42" y2="42" stroke="var(--syn-marker)" />
+      </svg>
+      <div class="hs-bugs__body">
+        <p class="hs-bugs__title">The rule that banned a second joke</p>
+        <p class="hs-bugs__desc">A doc edit accidentally limited videos to one joke at the very end. Episode 4 (Nintendo/Sony) passed every check and bored everyone, while episode 1 (our funniest video) would have failed. Removing creative quotas and adding comedy props fixed it overnight.</p>
+      </div>
+    </li>
+  </ul>
+</figure>

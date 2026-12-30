@@ -1,0 +1,51 @@
+<figure class="fig hs-shorts" role="img" aria-label="Three published Histopia YouTube Shorts: What if ancient Rome discovered electricity (#1 on TikTok with 2,095 views), What if Obi-Wan listened to Count Dooku (#1 on Instagram with 2,921 views), and What if the Star Wars toys never showed up (#1 on YouTube with 1,677 views).">
+  <div class="hs-shorts__grid">
+    <div class="hs-short">
+      <div class="hs-short__frame">
+        <button type="button" class="fig-video__poster hs-short__poster" data-yt="_yA9GdXp0S8" aria-label="Play: What if ancient Rome discovered electricity?">
+          <img src="https://i.ytimg.com/vi/_yA9GdXp0S8/oar2.jpg" alt="Frame from What if ancient Rome discovered electricity?" loading="lazy" decoding="async" width="405" height="720" />
+          <span class="fig-video__play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="hs-short__tag hs-short__tag--tt">#1 on TikTok · 2,095 views there</p>
+      <p class="hs-short__title">Ancient Rome discovers electricity</p>
+    </div>
+
+    <div class="hs-short">
+      <div class="hs-short__frame">
+        <button type="button" class="fig-video__poster hs-short__poster" data-yt="nd8_sHcZ0-I" aria-label="Play: What if Obi-Wan listened to Count Dooku?">
+          <img src="https://i.ytimg.com/vi/nd8_sHcZ0-I/oar2.jpg" alt="Frame from What if Obi-Wan listened to Count Dooku?" loading="lazy" decoding="async" width="405" height="720" />
+          <span class="fig-video__play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="hs-short__tag hs-short__tag--ig">#1 on Instagram · 2,921 views there</p>
+      <p class="hs-short__title">Obi-Wan listens to Count Dooku</p>
+    </div>
+
+    <div class="hs-short">
+      <div class="hs-short__frame">
+        <button type="button" class="fig-video__poster hs-short__poster" data-yt="4z3ruY15C1w" aria-label="Play: What if the Star Wars toys never showed up?">
+          <img src="https://i.ytimg.com/vi/4z3ruY15C1w/oar2.jpg" alt="Frame from What if the Star Wars toys never showed up?" loading="lazy" decoding="async" width="405" height="720" />
+          <span class="fig-video__play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="hs-short__tag hs-short__tag--yt">#1 on YouTube · 1,677 views there</p>
+      <p class="hs-short__title">The Star Wars toys never show up</p>
+    </div>
+  </div>
+  <noscript><p class="fig__caption">Watch on YouTube: <a href="https://www.youtube.com/watch?v=_yA9GdXp0S8">Ancient Rome discovers electricity</a>, <a href="https://www.youtube.com/watch?v=nd8_sHcZ0-I">Obi-Wan listens to Count Dooku</a>, <a href="https://www.youtube.com/watch?v=4z3ruY15C1w">Star Wars toys never show up</a>.</p></noscript>
+</figure>
+<script>
+document.querySelectorAll(".hs-short__poster:not([data-bound])").forEach((button) => {
+  button.dataset.bound = "";
+  button.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1&rel=0`;
+    frame.title = button.getAttribute("aria-label");
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    button.replaceWith(frame);
+  });
+});
+</script>

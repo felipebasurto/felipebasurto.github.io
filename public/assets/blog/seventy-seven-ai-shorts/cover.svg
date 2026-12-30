@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <rect width="1600" height="900" fill="#0a0a0c" />
+
+  <!-- Back 9:16 frame (platform 3: gray dashed) -->
+  <g stroke="#3f3f46" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 10" opacity="0.85">
+    <rect x="524" y="138" width="332" height="590" rx="18" fill="#0a0a0c" />
+    <line x1="564" y1="646" x2="720" y2="646" />
+    <line x1="564" y1="674" x2="650" y2="674" />
+  </g>
+
+  <!-- Middle 9:16 frame (platform 2: coral dashed) -->
+  <g stroke="#e88a8a" stroke-width="3" stroke-linejoin="round" stroke-dasharray="12 10" opacity="0.88">
+    <rect x="634" y="156" width="332" height="590" rx="18" fill="#0a0a0c" />
+    <line x1="674" y1="664" x2="840" y2="664" />
+    <line x1="674" y1="692" x2="780" y2="692" />
+  </g>
+
+  <!-- Front 9:16 frame (active Short render: sage green solid) -->
+  <g stroke="#a3c293" stroke-width="3" stroke-linejoin="round">
+    <rect x="744" y="174" width="332" height="590" rx="18" fill="#0f1210" />
+  </g>
+
+  <!-- Safe-zone guide inside front frame -->
+  <rect x="768" y="246" width="248" height="332" rx="6" fill="none" stroke="#3f3f46" stroke-width="2" stroke-dasharray="7 7" opacity="0.9" />
+
+  <!-- Right-rail Shorts/Reels UI indicators (muted) -->
+  <g fill="#3f3f46" opacity="0.85">
+    <circle cx="1044" cy="444" r="10" />
+    <circle cx="1044" cy="488" r="10" />
+    <circle cx="1044" cy="532" r="10" />
+    <rect x="1034" y="568" width="20" height="20" rx="4" />
+  </g>
+
+  <!-- Procedural toy figure + isometric stage inside front frame -->
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- Isometric ground plane -->
+    <polygon points="892,500 982,462 892,424 802,462" fill="#131715" stroke="#a3c293" stroke-width="2.5" />
+    <!-- Toy body (frustum) -->
+    <path d="M 858 456 L 868 386 Q 892 380 916 386 L 926 456 Q 892 468 858 456 Z" fill="#0f1210" stroke="#a3c293" stroke-width="3" />
+    <!-- Toy arms -->
+    <line x1="861" y1="402" x2="836" y2="428" stroke="#a3c293" stroke-width="3" />
+    <line x1="923" y1="402" x2="948" y2="428" stroke="#a3c293" stroke-width="3" />
+    <!-- Toy head -->
+    <circle cx="892" cy="340" r="38" fill="#131715" stroke="#a3c293" stroke-width="3" />
+    <!-- Toy eyes -->
+    <circle cx="878" cy="336" r="6" fill="#a3c293" />
+    <circle cx="906" cy="336" r="6" fill="#a3c293" />
+    <!-- Antennae / mascot nod -->
+    <line x1="874" y1="305" x2="862" y2="282" stroke="#a3c293" stroke-width="2.5" />
+    <line x1="910" y1="305" x2="922" y2="282" stroke="#a3c293" stroke-width="2.5" />
+    <circle cx="860" cy="279" r="4.5" fill="#e88a8a" />
+    <circle cx="924" cy="279" r="4.5" fill="#e88a8a" />
+  </g>
+
+  <!-- Karaoke wordcap bars -->
+  <g>
+    <rect x="808" y="534" width="76" height="14" rx="4" fill="#3f3f46" />
+    <rect x="894" y="534" width="84" height="14" rx="4" fill="#a3c293" />
+  </g>
+
+  <!-- Timeline / audio waveform footer inside front frame -->
+  <g fill="#3f3f46">
+    <rect x="780" y="644" width="212" height="10" rx="3" />
+    <rect x="780" y="668" width="144" height="10" rx="3" />
+  </g>
+  <g stroke="#a3c293" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <line x1="784" y1="712" x2="784" y2="724" />
+    <line x1="798" y1="704" x2="798" y2="732" />
+    <line x1="812" y1="698" x2="812" y2="738" />
+    <line x1="826" y1="708" x2="826" y2="728" />
+    <line x1="840" y1="700" x2="840" y2="736" />
+    <line x1="854" y1="710" x2="854" y2="726" />
+    <line x1="868" y1="696" x2="868" y2="740" />
+    <line x1="882" y1="706" x2="882" y2="730" />
+    <line x1="896" y1="712" x2="896" y2="724" />
+    <line x1="910" y1="702" x2="910" y2="734" />
+    <line x1="924" y1="708" x2="924" y2="728" />
+    <line x1="938" y1="714" x2="938" y2="722" />
+  </g>
+</svg>

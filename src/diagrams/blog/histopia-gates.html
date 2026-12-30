@@ -1,0 +1,23 @@
+<figure class="fig hs-gates" role="img" aria-label="Comparison of automated gates in the Histopia engine: technical gates (audio loudness, sibilant splice checks, safe zones, colour and light floors, phone orientation) caught broken renders, while creative rules turned into code (one gag after 70% runtime, rigid shot-mix quotas, Day 1 to Year 10 template) made episodes boring and failed ep01.">
+  <div class="hs-gates__cols">
+    <div class="hs-gates__col hs-gates__col--good">
+      <p class="hs-gates__head">Technical checks that worked</p>
+      <ul class="hs-gates__list">
+        <li>Music locked 10 LU below narration with 7 dB ducking (after ep05 v1 played music 3 LU louder than the voice).</li>
+        <li>No cuts inside a voice take; build fails if any splice edge exceeds <code>-50 dBFS</code>.</li>
+        <li>Colour and light floors catch grey frames (<code>sat &lt; 0.20</code>), crushed blacks, and heads blending into walls.</li>
+        <li>Safe zone keeps the bottom 672 px and right 192 px clear of app chrome; held phones face the character, not the lens.</li>
+      </ul>
+    </div>
+    <div class="hs-gates__col hs-gates__col--bad">
+      <p class="hs-gates__head">Creative rules that killed jokes</p>
+      <ul class="hs-gates__list">
+        <li><code>gag_policy = {max: 1, near_end: 0.70}</code> failed CI on a second joke or any joke before 70% runtime.</li>
+        <li>Rigid shot-mix quotas and a 4-second max hold banned freeze-frame gags and slow zooms.</li>
+        <li>A mandatory cold open, 8–12 s titlecard, and Day 1 / Year 10 ladder made ep03 and ep04 feel identical.</li>
+        <li>ep01 (Petrov) was our own benchmark, and it failed almost every creative rule we wrote afterwards.</li>
+      </ul>
+    </div>
+  </div>
+  <figcaption class="fig__caption">Hard checks work on audio, physics, and pixels. Turning taste into assertions produced compliant, dull videos.</figcaption>
+</figure>
